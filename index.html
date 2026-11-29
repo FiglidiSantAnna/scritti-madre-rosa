@@ -988,10 +988,15 @@ const QZB=[
 const QZSRC={it:'Cronologia di Madre Rosa',pt:'Cronologia de Madre Rosa',es:'Cronología de Madre Rosa',en:'Chronology of Mother Rosa'};
 async function quizBuild(mode){
   const L=LANG,g=(x)=>x&&typeof x==='object'&&!Array.isArray(x)?x[L]:x,qs=[];
-  const pool=QZB.filter(b=>mode==='when'?b.y:mode==='who'?(!b.y&&!b.c):mode==='car'?b.c:true);
+  let CR=[];
+  if(mode==='mix'||mode==='when'){try{const [ci,cl]=await Promise.all([getJSON('data/cronologia.json'),crono()]);
+    const NO=/^(Scrive|Parte|Si reca|Rimane|Torna|Giunge a Piacenza)\b|Scrive da|dedott|si presume|probabil|\bSr\.|\?/i;
+    for(const k in ci)(ci[k]||[]).forEach((e,n)=>{const t=e[1]||'';if(e[0]>=1831&&t.length>=55&&t.length<=200&&!NO.test(t)){const l=(cl[k]||[])[n];if(l&&l[0]===e[0]&&l[1])CR.push({y:e[0],q:{[L]:l[1]},cr:1})}})}catch(x){}}
+  let pool=QZB.filter(b=>mode==='when'?b.y:mode==='who'?(!b.y&&!b.c):mode==='car'?b.c:true);
+  if(CR.length)pool=mode==='when'?[...pool,...CR]:[...pool,..._shuf(CR).slice(0,14)];
   for(const b of _shuf(pool).slice(0,10)){
     if(b.y){const ys=[b.y];let t=0;while(ys.length<4&&t++<80){const d=[-30,-20,-12,-8,-5,-3,3,5,8,12,20,30][Math.floor(Math.random()*12)],y=b.y+d;if(y>1800&&y<=2025&&!ys.includes(y))ys.push(y)}
-      qs.push({id:'y'+b.y,p:T().qzPWhen,body:b.q[L],o:_shuf(ys).map(String),a:String(b.y),src:b.s?b.s[L]:(b.y===2000?'':QZSRC[L])});
+      qs.push({id:'y'+b.y,p:T().qzPWhen,body:b.q[L],o:_shuf(ys).map(String),a:String(b.y),src:b.s?b.s[L]:((b.y===2000&&!b.cr)?'':QZSRC[L])});
     }else{const a=g(b.a),w=g(b.w);qs.push({id:b.q.it,p:b.q[L],body:'',o:_shuf([a,..._shuf(w).slice(0,3)]),a,src:b.s?b.s[L]:(/2000/.test(b.q.it)?'':QZSRC[L])})}}
   return _shuf(qs)}
 function quizView(){
