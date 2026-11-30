@@ -403,6 +403,10 @@ function dayThought(){
       if(e)return{t:q[ll]||q.it,src:wTitle(lw)+' — '+lClean(e.t)+(e.s?' · '+lClean(e.s):''),i:q.k,w:'lettere'}}}catch(x){}}
     return dayThoughtBase()})
 }
+let _ALT=null;function altriPensieri(){return _ALT||(_ALT=fetch('data/pensieri_altri.json').then(r=>r.json()).catch(()=>null))}
+async function altriPensiero(n){try{const A=await altriPensieri();if(!A||!A.length)return null;const q=A[n%A.length],w2=W(q.w);if(!w2)return null;
+  const l2=effLang(w2,LANG),ix2=await index(w2,l2),i2=q.s[l2]!=null?q.s[l2]:q.s.it,e=ix2.toc[i2];
+  return{t:q[LANG]||q[l2]||q.it,src:wTitle(w2)+(e?' — '+lClean(e.t):''),i:i2,w:q.w}}catch(x){return null}}
 function dayThoughtBase(){
   const w=W('fili');if(!w)return Promise.resolve(null);
   const l=effLang(w,LANG);
@@ -415,9 +419,11 @@ function dayThoughtBase(){
       const sec=ix.toc[q.s],ref=q['r_'+l]||q.r_it||'';
       return {t:q[l]||q.it,src:wTitle(w)+' — '+(sec?sec.t:'')+(ref?' · '+ref:''),i:q.s}}
     const useSea=sea.length>=5||(sea.length>0&&seed%3===0);const pool=useSea?sea:gen;const q=pool[(useSea&&sea.length<5?Math.floor(seed/3):seed)%pool.length];
-    const txt=q[l]||q.it,ref=q['r_'+l]||q.r_it||'';
+    if(!useSea&&seed%2===1)return altriPensiero(seed>>1).then(r=>r||fili(q));
+    return fili(q);
+    function fili(q){const txt=q[l]||q.it,ref=q['r_'+l]||q.r_it||'';
     const sec=ix.toc[q.s];
-    return {t:txt,src:wTitle(w)+' — '+(sec?sec.t:'')+(ref?' · '+ref:''),i:q.s}
+    return {t:txt,src:wTitle(w)+' — '+(sec?sec.t:'')+(ref?' · '+ref:''),i:q.s}}
   }).catch(()=>null)
 }
 /* ---- Lettere: data, luogo e destinatario ricavati dall'indice */
