@@ -36,7 +36,7 @@ main{max-width:760px;margin:0 auto;padding:0 16px 120px}
 /* home */
 .hero{text-align:center;padding:28px 8px 14px}
 .hero .orn{color:var(--gold);font-size:22px;letter-spacing:.4em}
-.hero h2{font-weight:700;font-size:25px;line-height:1.25;margin:6px 0 4px;color:var(--wine);letter-spacing:.03em}
+.hero h2{font-weight:700;font-size:30px;line-height:1.2;margin:6px 0 6px;color:var(--wine);letter-spacing:.12em;text-transform:uppercase}
 .greet{font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:-2px 0 6px}
 .hero p{margin:0;color:var(--muted);font-style:italic}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;box-shadow:0 1px 2px rgba(80,50,20,.06)}
@@ -495,7 +495,7 @@ async function home(){
   renderBar(T().app,false);
   const door=(k,t,s,act,cls)=>`<button class="door${cls?' '+cls:''}" onclick="${act}"><span class="di"><svg viewBox="0 0 24 24">${ICO[k]}</svg></span><span style="min-width:0"><div class="dt">${esc(t)}</div><div class="ds">${esc(s)}</div></span></button>`;
   const _hr=new Date().getHours(),_gr=_hr<5||_hr>=18?T().ge:_hr<13?T().gm:T().ga;
-  let h=`<div class="hero"><div class="orn">✦ ✦ ✦</div><div class="greet">${esc(_gr)}</div><h2>${esc(T().hero)}</h2><p>${esc(T().heroS)}</p></div>`;
+  let h=`<div class="hero"><div class="orn">✦ ✦ ✦</div><h2>${esc(T().hero)}</h2><p>${esc(T().heroS)}</p></div>`;
   const EX={it:['Esplora','Oggi','Riprendi','Temi','Linea del tempo','Mappa delle case','I miei segni','Quiz','La biblioteca'],pt:['Explorar','Hoje','Continuar','Temas','Linha do tempo','Mapa das casas','Meus marcadores','Quiz','A biblioteca'],es:['Explorar','Hoy','Continuar','Temas','Línea del tiempo','Mapa de las casas','Mis marcas','Quiz','La biblioteca'],en:['Explore','Today','Resume','Themes','Timeline','Map of the houses','My marks','Quiz','The library']}[LANG]||[];
   const HL=store.get('hl','a');
   if(HL==='a'){
