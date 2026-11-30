@@ -488,6 +488,8 @@ const PRAYMSG={it:['Se hai già installato Preghiere FSA, aprila dall’icona ne
 function prayOpen(e){if(!(window.navigator.standalone||matchMedia('(display-mode: standalone)').matches))return true;
   e.preventDefault();const m=PRAYMSG[LANG]||PRAYMSG.it,h=e.currentTarget.href;
   openSheet(`<p style="font-size:16px;line-height:1.5">${esc(m[0])}</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><a class="btn" href="${h}" style="text-decoration:none">${esc(m[1])}</a><button class="btn sec" onclick="closeSheet()">${esc(m[2])}</button></div>`);return false}
+const PRAYX={it:['Prega con Preghiere FSA','Preghiere FSA: la liturgia e le preghiere di oggi'],pt:['Reze com Orações FSA','Orações FSA: a liturgia e as orações de hoje'],es:['Reza con Oraciones FSA','Oraciones FSA: la liturgia y las oraciones de hoy'],en:['Pray with Prayers FSA','Prayers FSA: today’s liturgy and prayers']};
+function prayLink(k){const t=(PRAYX[LANG]||PRAYX.it)[k||0];return `<a class="btn sec" href="https://figlidisantanna.github.io/preghiere-fsa/?l=${LANG}" onclick="return prayOpen(event)" style="text-decoration:none;display:inline-block">✠ ${esc(t)} ↗</a>`}
 function prayDoor(){const t=PRAY[LANG]||PRAY.it;return `<div class="doors"><a class="door wide" href="https://figlidisantanna.github.io/preghiere-fsa/?l=${LANG}" onclick="return prayOpen(event)" style="text-decoration:none;color:inherit"><span class="di" style="font-size:20px">✠</span><span style="min-width:0"><div class="dt">${esc(t[0])}</div><div class="ds">${esc(t[1])}</div></span></a></div>`}
 async function home(){
   renderBar(T().app,false);
@@ -627,7 +629,8 @@ async function openToday(off){
   let h=`<div class="daynav"><button onclick="openToday(${DAYOFF-1})" aria-label="‹">‹</button><div class="dn">${esc(dlabel(mo,d))}</div><button onclick="openToday(${DAYOFF+1})" aria-label="›">›</button></div>`;
   h+=`<h4>${esc(T().onLife)}</h4><div id="onlife"><span class="spin"></span></div>`;
   if(DAYOFF===0){const t=await (TODAY||(TODAY=dayThought()));if(my!==DAYOFF)return;
-    if(t)h+=`<h4 style="margin-top:20px">${esc(T().thought)}</h4><div class="txt"><blockquote style="margin:.4em 0">«${esc(t.t)}»</blockquote><p class="nota">${esc(t.src)}</p></div><div style="text-align:center;margin-top:6px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn sec" onclick="goRead('${t.w||'fili'}',${t.i})">${esc(T().readSrc)}</button><button class="btn" onclick="_Q=null;openShareQuote()">↗ ${esc(T().share)}</button></div>`}
+    if(t)h+=`<h4 style="margin-top:20px">${esc(T().thought)}</h4><div class="txt"><blockquote style="margin:.4em 0">«${esc(t.t)}»</blockquote><p class="nota">${esc(t.src)}</p></div><div style="text-align:center;margin-top:6px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn sec" onclick="goRead('${t.w||'fili'}',${t.i})">${esc(T().readSrc)}</button><button class="btn" onclick="_Q=null;openShareQuote()">↗ ${esc(T().share)}</button></div>`;
+    h+=`<div style="text-align:center;margin-top:14px">${prayLink(1)}</div>`}
   h+=`<h4 style="margin-top:20px">${esc(T().onDay)}</h4><div id="onday"><span class="spin"></span></div>`;
   openSheet(h);$('#sheet').scrollTop=0;
   const C=await crono();if(my!==DAYOFF)return;const list=C[dkey(mo,d)]||[];
@@ -667,6 +670,7 @@ async function workView(id){
   let ix;try{ix=await index(w,l)}catch(e){$('#main').innerHTML=`<div class="notice">${esc(T().err)}</div>`;return}
   const prog=store.get('pos.'+id,null);
   let h=`<div class="whead"><h2>${esc(wTitle(w))}</h2>${wSub(w)?`<div class="s">${esc(wSub(w))}</div>`:''}${w.author?`<div class="a">${esc(w.author)}</div>`:''}</div>`;
+  if(id==='preghiere'||id==='testamento')h+=`<div style="text-align:center;margin:10px 0">${prayLink(0)}</div>`;
   {const info=w.langs[l]||{};const m=Math.round((info.words||0)/200);
    const tm=m>=90?`${Math.round(m/60)} ${T().hrs}`:`${Math.max(1,m)} ${T().mins}`;
    h+=`<div class="card scheda">${wDesc(w)?esc(wDesc(w)):''}<div class="meta"><span><b>${esc(T().avail)}</b> ${Object.keys(w.langs).map(x=>x.toUpperCase()).join(' · ')}</span><span><b>${esc(T().sections)}</b> ${ix.toc.length.toLocaleString(LANG)}</span><span><b>${esc(T().time)}</b> ${tm}</span></div></div>`}
