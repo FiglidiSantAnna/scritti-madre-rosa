@@ -1572,15 +1572,26 @@ async function renderSchedaPersona(p){
       }
       return r.label&&r.label!==`sezione ${r.section_i}`?r.label:`${CORPUS_LABEL[r.corpus]||r.corpus} — vol. ${r.file_num+1}`;
     };
+    let lxi=lx;try{const lw=W('lettere');if(lw)lxi=await index(lw,'it')}catch(e){}
+    const _all=await loadPersone();const _sur=norm(p.cognome||'');
+    const _shared=_sur&&_all.filter(q=>norm(q.cognome||'')===_sur).length>1;
+    const als=(p.aliases||[]).filter(a=>a.length>=4&&!(_shared&&a.indexOf(' ')<0));
+    const isTo=r=>{if(r.corpus!=='lettere'||!lxi||!lxi.toc[r.section_i]||!/^\d+\./.test(lxi.toc[r.section_i].t))return false;
+      const tt=norm(lxi.toc[r.section_i].t);return als.some(a=>new RegExp('(?<![a-z])'+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![a-z])').test(tt))};
+    const GH={it:['Lettere scritte a questa persona','Lettere in cui Madre Rosa ne parla'],pt:['Cartas escritas a esta pessoa','Cartas em que Madre Rosa fala dela'],es:['Cartas escritas a esta persona','Cartas en las que Madre Rosa habla de ella'],en:['Letters written to this person','Letters in which Mother Rosa speaks of this person']}[LANG]||['Lettere scritte a questa persona','Lettere in cui Madre Rosa ne parla'];
+    const btn=r=>`<button class="ref-btn" onclick="jumpTo('#r-${esc(r.corpus)}-${r.section_i}')">${esc(lab(r))}</button>`;
     const byCorpus={};
     for(const r of p.refs){(byCorpus[r.corpus]=byCorpus[r.corpus]||[]).push(r)}
     refs_html='<div class="scheda-refs">';
     for(const [corpus,list] of Object.entries(byCorpus)){
       list.sort((x,y)=>x.section_i-y.section_i);
-      refs_html+=`<h5>${esc(CORPUS_LABEL[corpus]||corpus)} (${list.length})</h5>`;
-      for(const r of list){
-        refs_html+=`<button class="ref-btn" onclick="jumpTo('#r-${esc(r.corpus)}-${r.section_i}')">${esc(lab(r))}</button>`;
+      if(corpus==='lettere'){
+        const to=list.filter(isTo),ab=list.filter(r=>!isTo(r));
+        if(to.length)refs_html+=`<h5>${esc(GH[0])} (${to.length})</h5>`+to.map(btn).join('');
+        if(ab.length)refs_html+=`<h5>${esc(GH[1])} (${ab.length})</h5>`+ab.map(btn).join('');
+        continue;
       }
+      refs_html+=`<h5>${esc(CORPUS_LABEL[corpus]||corpus)} (${list.length})</h5>`+list.map(btn).join('');
     }
     refs_html+='</div>';
   }
