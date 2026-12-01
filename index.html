@@ -1557,31 +1557,37 @@ async function loadFondazioni(){
 }
 // Corpus label leggibili
 const CORPUS_LABEL={'lettere':'Lettere','memorie':'Memorie','travagli':'Travagli e Conforti'};
-function renderSchedaPersona(p){
+async function renderSchedaPersona(p){
   const bio=p.scheda_html||'';
   let refs_html='';
   if(p.refs&&p.refs.length){
-    // raggruppa per corpus
+    let lx=null;try{const lw=W('lettere');if(lw)lx=await index(lw,effLang(lw,LANG))}catch(e){}
+    const LW={it:'Lettera',pt:'Carta',es:'Carta',en:'Letter'}[LANG]||'Lettera';
+    const lab=r=>{
+      if(r.corpus==='lettere'&&lx&&lx.toc[r.section_i]){
+        const e=lx.toc[r.section_i],vm=(e.g||'').match(/\d+/),v=vm?' (vol. '+vm[0]+')':'';
+        const m=(e.t||'').match(/^(\d+)\.\s*(.*)$/);
+        if(m)return LW+' '+m[1]+v+' — '+m[2]+(e.s?', '+e.s:'');
+        return (e.t||LW)+v;
+      }
+      return r.label&&r.label!==`sezione ${r.section_i}`?r.label:`${CORPUS_LABEL[r.corpus]||r.corpus} — vol. ${r.file_num+1}`;
+    };
     const byCorpus={};
-    for(const r of p.refs){
-      const c=r.corpus;if(!byCorpus[c])byCorpus[c]=[];
-      byCorpus[c].push(r);
-    }
+    for(const r of p.refs){(byCorpus[r.corpus]=byCorpus[r.corpus]||[]).push(r)}
     refs_html='<div class="scheda-refs">';
     for(const [corpus,list] of Object.entries(byCorpus)){
-      refs_html+=`<h5>${esc(CORPUS_LABEL[corpus]||corpus)}</h5>`;
-      for(const r of list.slice(0,20)){
-        const label=r.label&&r.label!==`sezione ${r.section_i}`?r.label:`${CORPUS_LABEL[corpus]||corpus} — vol. ${r.file_num+1}`;
-        refs_html+=`<button class="ref-btn" onclick="jumpTo('#r-${esc(r.corpus)}-${r.section_i}')">${esc(label)}</button>`;
+      list.sort((x,y)=>x.section_i-y.section_i);
+      refs_html+=`<h5>${esc(CORPUS_LABEL[corpus]||corpus)} (${list.length})</h5>`;
+      for(const r of list){
+        refs_html+=`<button class="ref-btn" onclick="jumpTo('#r-${esc(r.corpus)}-${r.section_i}')">${esc(lab(r))}</button>`;
       }
-      if(list.length>20)refs_html+=`<div class="muted" style="font-size:12px;padding:4px 0">… e altri ${list.length-20}</div>`;
     }
     refs_html+='</div>';
   }
   return `<div class="scheda-persona"><h4>${esc(p.nome_display)}</h4><div class="scheda-bio txt">${bio}</div>${refs_html}</div>`;
 }
 function openPersonaSheet(id){
-  Promise.all([loadPersone(),loadFondazioni()]).then(([persone,fondazioni])=>{
+  Promise.all([loadPersone(),loadFondazioni()]).then(async([persone,fondazioni])=>{
     const all=[...persone,...fondazioni];
     if(String(id).startsWith('grp:')){
       // piu' fondazioni nello stesso luogo: elenco da cui scegliere
@@ -1595,7 +1601,7 @@ function openPersonaSheet(id){
     }
     const p=all.find(x=>x.id===id);
     if(!p)return;
-    openSheet(renderSchedaPersona(p));
+    openSheet(await renderSchedaPersona(p));
     $('#sheet').scrollTop=0;
   });
 }
