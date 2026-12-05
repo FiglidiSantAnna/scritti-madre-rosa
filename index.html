@@ -404,11 +404,22 @@ function dayThought(){
   const d0=new Date(),gk=(d0.getMonth()+1)+'-'+d0.getDate();
   return giorni().then(async G=>{
     const q=G&&G[gk];
-    if(q){try{const lw=W('lettere');if(lw){const ll=effLang(lw,LANG),lx=await index(lw,ll),e=lx.toc[q.k];
-      if(e)return{t:q[ll]||q.it,src:wTitle(lw)+' — '+lClean(e.t)+(e.s?' · '+lClean(e.s):''),i:q.k,w:'lettere'}}}catch(x){}
+    if(q){try{const lw=W('lettere');if(lw){const ll=effLang(lw,LANG),lx=await index(lw,ll);let ki=q.k;
+      if(ki==null&&q.s){const m=(q.s.it||'').match(/lettera\s+(\d+)\s*\(vol\.\s*([IVX]+)\)/i);
+        if(m){const vn=({I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8,IX:9})[m[2].toUpperCase()];
+          const x=lx.toc.findIndex(e=>e.t&&e.t.indexOf(m[1]+'. ')===0&&new RegExp('^\\S+\\s*'+vn+'\\b').test(e.g||''));if(x>=0)ki=x}}
+      const e=ki!=null?lx.toc[ki]:null;
+      if(e)return{t:q[ll]||q.it,src:letterSrc(e,ll),i:ki,w:'lettere'}}}catch(x){}
     if(q.s)return{t:q[LANG]||q.it,src:q.s[LANG]||q.s.it}}
     return dayThoughtBase()})
 }
+function letterSrc(e,ll){
+  const lab={it:'Lettera',pt:'Carta',es:'Carta',en:'Letter'}[ll]||'Lettera';
+  const num=(e.t.match(/^(\d+)\.\s/)||[])[1]||'';
+  let t=lClean(e.t).replace(/^\d+\.\s*/,'').replace(/\b(Sr|Ir|Hna|Sor)\. a\./g,'$1. A.');
+  if(/^(A|Al|Alla|Allo|Alle|Agli|Ai|Ad|À|Ao|Aos|Às|To)\s/.test(t))t=t[0].toLowerCase()+t.slice(1);
+  const d=((lClean(e.s||'').replace(/(\d{4})\d{1,3}$/,'$1')).match(/1[89]\d\d/)||[])[0]||'';
+  return lab+(num?' '+num:'')+(t?', '+t:'')+(d?', '+d:'')}
 let _ALT=null;function altriPensieri(){return _ALT||(_ALT=fetch('data/pensieri_altri.json').then(r=>r.json()).catch(()=>null))}
 async function altriPensiero(n){try{const A=await altriPensieri();if(!A||!A.length)return null;const q=A[n%A.length],w2=W(q.w);if(!w2)return null;
   const l2=effLang(w2,LANG),ix2=await index(w2,l2),i2=q.s[l2]!=null?q.s[l2]:q.s.it,e=ix2.toc[i2];
