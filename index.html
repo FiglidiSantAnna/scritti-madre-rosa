@@ -1107,7 +1107,7 @@ function openGuide(n){
   const body=[`<div class="gorn">✦ ✦ ✦</div><h2>${esc(g.h1)}</h2><p>${esc(g.p1)}</p>`,
     `<h2>${esc(g.h2)}</h2><ul>${g.l2.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`,
     `<h2>${esc(g.h3)}</h2><p>${esc(_isStandalone()?g.done:ios?g.ios:g.an)}</p>`][n];
-  el.innerHTML=`<div class="gbox"><div class="gtop"><span>${esc(g.t)}</span><button onclick="closeGuide()">${esc(g.skip)}</button></div><div class="gbody">${body}</div>
+  el.innerHTML=`<div class="gbox"><div class="gtop"><span>${esc(g.t)}</span><button onclick="closeGuide()">${esc(g.skip)}</button></div><div class="gbody">${body}${n===2?`<div style="text-align:center;margin-top:18px"><button class="btn sec" onclick="closeGuide();openVideoGuide()">▶ ${esc(VG[LANG]||VG.it)}</button></div>`:''}</div>
   <div class="gdots">${[0,1,2].map(i=>`<i class="${i===n?'on':''}"></i>`).join('')}</div>
   <div style="display:flex;gap:8px;justify-content:center">${n>0?`<button class="btn sec" onclick="openGuide(${n-1})">‹</button>`:''}<button class="btn" onclick="${n<2?`openGuide(${n+1})`:'closeGuide()'}">${esc(n<2?g.next:g.start)}${n<2?' ›':''}</button></div></div>`}
 function closeGuide(){store.set('guide',1);const e=document.getElementById('guide');if(e)e.remove()}
