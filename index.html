@@ -701,7 +701,7 @@ async function workView(id){
   const li=([e,i])=>`<li class="${prog&&prog.i===i?'cur':''}" data-q="${esc((e.t+' '+(e.s||'')).toLowerCase())}"><button onclick="location.hash='#r-${id}-${i}'"><span class="n">${vnum(ix,i)}</span><span class="tt">${lmode!=='vol'&&e.g?`<span class="ss" style="display:inline;margin-right:6px">${esc(e.g.replace(/^Volume\s*(\d+).*/,(m,n)=>T().vol+' '+n))} ·</span>`:''}${esc(e.t)}${e.s?`<span class="ss">${esc(e.s)}</span>`:''}</span></button></li>`;
   if(groups.length>1||ix.toc.length>80){
     h+=`<input class="filter" id="flt" placeholder="${esc(T().filter)}" autocomplete="off">`;
-    h+=groups.map(g=>`<details class="grp"${(OPEN_G&&g.key===OPEN_G)?' open data-og="1"':(prog&&!OPEN_G&&g.items.some(x=>x[1]===prog.i)?' open':'')}><summary>${esc((g.n||wTitle(w)).replace('Volume',T().vol))} <span class="muted">${g.items.length}</span></summary><ul class="toc">${g.items.map(li).join('')}</ul></details>`).join('');
+    h+=groups.map(g=>`<details class="grp"${(OPEN_G&&g.key===OPEN_G)?' open data-og="1"':(prog&&!OPEN_G&&g.items.some(x=>x[1]===prog.i)?' open':'')}><summary>${esc((g.n||wTitle(w)).replace(/Volume(?!n)/,T().vol))} <span class="muted">${g.items.length}</span></summary><ul class="toc">${g.items.map(li).join('')}</ul></details>`).join('');
   }else h+=`<ul class="toc">${ix.toc.map((e,i)=>e.x?'':li([e,i])).join('')}</ul>`;
   $('#main').innerHTML=h;
   if(OPEN_G){OPEN_G=null;const d=document.querySelector('details[data-og]');if(d)setTimeout(()=>window.scrollTo(0,d.getBoundingClientRect().top+scrollY-70),50)}
@@ -722,7 +722,7 @@ async function reader(id,i,hl){
   let h='';
   if(l!==LANG)h+=`<div class="notice">${esc(fbMsg(l))}</div>`;
   const _appName='Scritti FSA';
-  h+=`<article class="reader"><div class="print-header">${_appName} · ${esc(s.e.t)}${s.e.s?' – '+esc(s.e.s):''}</div><div class="rt">${esc(s.e.t)}</div>${s.e.s?`<div class="rs">${esc(s.e.s)}</div>`:''}${s.e.g?`<div class="rs" style="font-size:13px">${esc(s.e.g.replace('Volume',T().vol))}</div>`:''}<div class="orn">✦</div><div class="txt fl" id="txt">${s.html}</div></article>`;
+  h+=`<article class="reader"><div class="print-header">${_appName} · ${esc(s.e.t)}${s.e.s?' – '+esc(s.e.s):''}</div><div class="rt">${esc(s.e.t)}</div>${s.e.s?`<div class="rs">${esc(s.e.s)}</div>`:''}${s.e.g?`<div class="rs" style="font-size:13px">${esc(s.e.g.replace(/Volume(?!n)/,T().vol))}</div>`:''}<div class="orn">✦</div><div class="txt fl" id="txt">${s.html}</div></article>`;
   h+=`<div class="nav"><button ${pv<0?'disabled':''} onclick="location.hash='#r-${id}-${pv}'">‹ ${esc(T().prev)}</button><button onclick="location.hash='#w-${id}'">${esc(T().toc)}</button><button ${nx>=n?'disabled':''} onclick="location.hash='#r-${id}-${nx}'">${esc(T().next)} ›</button></div>`;
   h+=`<div style="text-align:center;margin:10px 0 30px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn sec" style="font-size:12.5px;padding:6px 12px" onclick="openNoteFor()">✎ ${esc(T().myNotes)}</button><button class="btn sec" style="font-size:12.5px;padding:6px 12px" onclick="reportError()">⚑ ${esc(T().reportErr)}</button><button id="tts-btn" class="btn sec tts-btn" style="font-size:12.5px;padding:6px 12px" onclick="toggleTTS()">🔊 ${esc(T().listen)}</button><button id="tts-voice" class="btn sec" style="font-size:12.5px;padding:6px 10px" onclick="cycleTTSVoice()" title="voce">🎙</button>${audCtl()}<button class="btn sec" style="font-size:12.5px;padding:6px 12px" onclick="printSection()">🖨 ${esc(T().print)}</button></div>`;
   $('#main').innerHTML=h;
@@ -1487,7 +1487,7 @@ document.addEventListener('selectionchange',()=>{
 });
 function refText(){
   const r=readerState;if(!r)return '';
-  const e=r.e||{};const parts=[r.w.author,wTitle(r.w),e.g?e.g.replace('Volume',T().vol):'',e.t,e.s?lClean(e.s):''].filter(Boolean);
+  const e=r.e||{};const parts=[r.w.author,wTitle(r.w),e.g?e.g.replace(/Volume(?!n)/,T().vol):'',e.t,e.s?lClean(e.s):''].filter(Boolean);
   return `«${SELTXT.replace(/\s+/g,' ')}» (${parts.join(', ')})`;
 }
 $('#copybtn').addEventListener('pointerdown',e=>e.preventDefault());
