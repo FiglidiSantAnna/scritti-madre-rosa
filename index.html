@@ -852,8 +852,10 @@ async function doSearch(q,works){
 
 /* ------------------------------------------------------------------ fogli: impostazioni, note, segnalibri */
 function openSheet(h){$('#sheetc').innerHTML=h;$('#sheet').classList.add('on');$('#sbg').classList.add('on')}
-function closeSheet(){$('#sheet').classList.remove('on');$('#sbg').classList.remove('on')}
+function closeSheet(){document.querySelectorAll('#sheetc video').forEach(v=>v.pause());$('#sheet').classList.remove('on');$('#sbg').classList.remove('on')}
 $('#sbg').onclick=closeSheet;
+const VG={it:'Guida video',pt:'Guia em vídeo',es:'Guía en vídeo',en:'Video guide'};
+function openVideoGuide(){const l=VG[LANG]?LANG:'it';openSheet(`<h4>${esc(VG[l])}</h4><video controls playsinline preload="metadata" style="width:100%;max-height:75vh;background:#000;border-radius:10px" src="video/guida-${l}.mp4"></video>`)}
 function openSettings(){
   const th=store.get('theme','light'),fs=store.get('fs',19);
   let h=`<h4>${esc(T().settings)}</h4>
@@ -863,6 +865,7 @@ function openSettings(){
   <div class="row"><span>${esc(T().lhL)}</span><div class="seg">${[[1.45,T().lhS],[1.62,T().lhM],[1.85,T().lhW]].map(([k,n])=>`<button class="${+store.get('lh',1.62)===k?'on':''}" onclick="setLh(${k})">${esc(n)}</button>`).join('')}</div></div>
   <div class="row"><span>${esc(T().lang)}</span><div class="seg">${LANGS.map(l=>`<button class="${l===LANG?'on':''}" onclick="setLang('${l}')">${l.toUpperCase()}</button>`).join('')}</div></div>`;
   h+=`<div class="row"><span>${esc((GUIDE[LANG]||GUIDE.it).guide)}</span><button class="btn sec" onclick="closeSheet();openGuide(0)">?</button></div>`;
+  h+=`<div class="row"><span>${esc(VG[LANG]||VG.it)}</span><button class="btn sec" onclick="openVideoGuide()">▶</button></div>`;
   if(readerState&&location.hash.startsWith('#r-'))h+=`<div class="row"><span>${esc(T().addBm)}</span><button class="btn" onclick="addBm()">＋</button></div>`;
   const bms=store.get('bm',[]);
   h+=`<h4 style="margin-top:18px">${esc(T().bookmarks)} · ${esc(T().myNotes)}</h4>`;
