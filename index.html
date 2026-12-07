@@ -146,6 +146,8 @@ details.grp[open] summary::after{content:"－"}
 .txt li,.txt div{text-align:justify}
 .txt.fl ol,.txt.fl ul{padding-left:0;margin:0 0 .75em;list-style-position:inside}.txt.fl li{margin:0 0 .75em;text-align:justify}.txt.fl li>p{display:inline;margin:0}.txt li>p.marg,.txt.fl li>p.marg{display:block;margin:0 0 .1em 1.4em}.txt>li{list-style:none;margin:0 0 .75em;padding:0}.txt li:has(>p.marg){list-style:none}
 .txt p.marg{font-family:var(--sans);font-size:.8em;font-style:italic;line-height:1.35;color:var(--gold);text-align:left;margin:0 0 .1em 1.4em;padding-left:.7em;border-left:2px solid var(--gold)}.txt p:not(.marg)+p.marg,.txt li+p.marg,.txt ol+p.marg,.txt ul+p.marg,.txt h3+p.marg,.txt h4+p.marg{margin-top:.9em}.txt p.marg+p:not(.marg),.txt p.marg+ol,.txt p.marg+ul,.txt p.marg+li{margin-top:.9em}.txt p.nota{font-size:.78em;line-height:1.45;color:var(--muted);text-align:justify}
+.reader.lt .lnum{font-style:italic;color:var(--muted);font-size:calc(var(--fs) * .95);margin:0 0 6px}.reader.lt .lrec{font-weight:700;color:var(--ink,inherit);font-size:calc(var(--fs) * 1.08);margin:0 0 8px}.reader.lt .ldat{color:var(--muted);font-size:calc(var(--fs) * .92);margin-bottom:10px}
+.txt p.som{margin:1.1em 0 1.6em 38%;text-align:left;font-size:.88em;line-height:1.4}.txt p.amf{text-align:left;margin:0 0 .8em}.txt p.fir{text-align:right;margin-top:.4em}
 .txt img{max-width:100%}
 .txt figure{margin:1.4em 0;text-align:center}.txt figure img{display:block;margin:0 auto;max-height:70vh;width:auto;border-radius:2px}.txt figcaption{font-size:.85em;font-style:italic;color:var(--gold);text-align:center;margin-top:.5em;line-height:1.35}
 .txt table{border-collapse:collapse;font-size:.85em}
@@ -722,7 +724,7 @@ async function reader(id,i,hl){
   let h='';
   if(l!==LANG)h+=`<div class="notice">${esc(fbMsg(l))}</div>`;
   const _appName='Scritti FSA';
-  h+=`<article class="reader"><div class="print-header">${_appName} · ${esc(s.e.t)}${s.e.s?' – '+esc(s.e.s):''}</div><div class="rt">${esc(s.e.t)}</div>${s.e.s?`<div class="rs">${esc(s.e.s)}</div>`:''}${s.e.g?`<div class="rs" style="font-size:13px">${esc(s.e.g.replace(/Volume(?!n)/,T().vol))}</div>`:''}<div class="orn">✦</div><div class="txt fl" id="txt">${s.html}</div></article>`;
+  h+=`<article class="reader${id==='lettere'?' lt':''}"><div class="print-header">${_appName} · ${esc(s.e.t)}${s.e.s?' – '+esc(s.e.s):''}</div>${lettHead(id,s.e)||`<div class="rt">${esc(s.e.t)}</div>${s.e.s?`<div class="rs">${esc(s.e.s)}</div>`:''}`}${s.e.g?`<div class="rs" style="font-size:13px">${esc(s.e.g.replace(/Volume(?!n)/,T().vol))}</div>`:''}<div class="orn">✦</div><div class="txt fl" id="txt">${s.html}</div></article>`;
   h+=`<div class="nav"><button ${pv<0?'disabled':''} onclick="location.hash='#r-${id}-${pv}'">‹ ${esc(T().prev)}</button><button onclick="location.hash='#w-${id}'">${esc(T().toc)}</button><button ${nx>=n?'disabled':''} onclick="location.hash='#r-${id}-${nx}'">${esc(T().next)} ›</button></div>`;
   h+=`<div style="text-align:center;margin:10px 0 30px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn sec" style="font-size:12.5px;padding:6px 12px" onclick="openNoteFor()">✎ ${esc(T().myNotes)}</button><button class="btn sec" style="font-size:12.5px;padding:6px 12px" onclick="reportError()">⚑ ${esc(T().reportErr)}</button><button id="tts-btn" class="btn sec tts-btn" style="font-size:12.5px;padding:6px 12px" onclick="toggleTTS()">🔊 ${esc(T().listen)}</button><button id="tts-voice" class="btn sec" style="font-size:12.5px;padding:6px 10px" onclick="cycleTTSVoice()" title="voce">🎙</button>${audCtl()}<button class="btn sec" style="font-size:12.5px;padding:6px 12px" onclick="printSection()">🖨 ${esc(T().print)}</button></div>`;
   $('#main').innerHTML=h;
@@ -748,6 +750,7 @@ async function reader(id,i,hl){
   store.set('last',{w:id,i,t:s.e.t});
   savePos();
   // Annota nomi di persone/fondazioni solo nelle Lettere
+  if(id==='lettere')try{fmtLettera(txt)}catch(e){}
   if(id==='lettere'||id==='memorie'||id==='travagli')annotateLettere(txt);
   if(id==='memorie')marginNums(txt);if(id==='memorie')txt.querySelectorAll('h4').forEach(h=>{const t=h.textContent.trim();if(t.length>2&&t===t.toUpperCase()&&/[A-ZÀ-Ý]/.test(t)){h.className='tit'+(/^SEZIONE\b/.test(t)?' sez':'');h.textContent=t.toLowerCase().replace(/(^|[\s\-—(«“'’])([a-zà-ÿ]+)/g,(m,x,w,o,all)=>{const first=!o||/[-—:]\s*$/.test(all.slice(0,o));return x+((!first&&x!=="’"&&x!=="'"&&/^(di|a|e|ed|in|da|del|della|dello|dei|degli|delle|nel|nella|nei|negli|al|alla|ai|il|lo|la|le|gli|i|per|con|su|o)$/.test(w))?w:w[0].toUpperCase()+w.slice(1))}).replace(/\b(i{1,3}|iv|vi{0,3}|ix|x{1,3})\b/gi,r=>/^[ivx]+$/i.test(r)&&r.length<5?r.toUpperCase():r)}});
 }
@@ -1638,6 +1641,19 @@ function openPersonaSheet(id){
 }
 
 // Applica link al testo delle lettere dopo il rendering
+/* Lettere: impaginazione come nel libro stampato (intestazione a sinistra, sommario a blocco, firma a destra) */
+function lettHead(id,e){
+  if(id!=='lettere')return '';
+  const m=/^(\d+)\.\s*(.+)$/.exec(e.t||'');if(!m)return '';
+  const L={it:'Lettera',pt:'Carta',es:'Carta',en:'Letter'}[LANG]||'Lettera';
+  return `<div class="lnum">${L} ${m[1]}</div><div class="lrec">${esc(m[2])}</div>${e.s?`<div class="ldat">${esc(e.s)}</div>`:''}`}
+function fmtLettera(txt){
+  const k=[...txt.children];if(!k.length)return;
+  const ai=k.findIndex(x=>x.tagName==='P'&&/^A\.?\s?M\.?\s?F\.?$/.test(x.textContent.trim()));
+  if(ai>0){k[ai].classList.add('amf');
+    const s=k[ai-1];if(s&&s.tagName==='P'){const em=[...s.querySelectorAll('em')].map(x=>x.textContent).join('');if(em&&s.textContent.replace(em,'').trim().length<4)s.classList.add('som')}}
+  const last=k[k.length-1];
+  if(last&&last.tagName==='P'&&last.textContent.trim().length<90&&k.length>2&&!last.querySelector('em'))last.classList.add('fir')}
 async function annotateLettere(txtEl){
   if(!txtEl)return;
   const [persone,fondazioni]=await Promise.all([loadPersone(),loadFondazioni()]);
