@@ -1652,8 +1652,10 @@ function fmtLettera(txt){
   const ai=k.findIndex(x=>x.tagName==='P'&&/^A\.?\s?M\.?\s?F\.?$/.test(x.textContent.trim()));
   if(ai>0){k[ai].classList.add('amf');
     const s=k[ai-1];if(s&&s.tagName==='P'){const em=[...s.querySelectorAll('em')].map(x=>x.textContent).join('');if(em&&s.textContent.replace(em,'').trim().length<4)s.classList.add('som')}}
-  const last=k[k.length-1];
-  if(last&&last.tagName==='P'&&last.textContent.trim().length<90&&k.length>2&&!last.querySelector('em'))last.classList.add('fir')}
+  const tail=k.slice(-3).filter(x=>x.tagName==='P'&&x.textContent.trim().length<90);
+  let sg=tail.filter(x=>/Madre Rosa|Rosa Gattorno|M\. Rosa/.test(x.textContent));
+  if(!sg.length){const l=k[k.length-1];if(l&&l.tagName==='P'&&k.length>2&&!l.querySelector('em')&&l.textContent.trim().split(/\s+/).length<=6)sg=[l]}
+  sg.forEach(x=>x.classList.add('fir'))}
 async function annotateLettere(txtEl){
   if(!txtEl)return;
   const [persone,fondazioni]=await Promise.all([loadPersone(),loadFondazioni()]);
