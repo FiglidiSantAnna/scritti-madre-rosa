@@ -1657,7 +1657,7 @@ function fmtLettera(txt){
   if(s0&&s0.tagName==='P'){const em=[...s0.querySelectorAll(':scope>em')].map(x=>x.textContent).join('');const full=s0.textContent.trim();
     if(em&&full.replace(em,'').trim().length<4&&em.trim().length>=40&&/[.!?»)"]$/.test(em.trim()))s0.classList.add('som')}
   const tail=k.slice(-3).filter(x=>x.tagName==='P'&&x.textContent.trim().length<90);
-  let sg=tail.filter(x=>/Madre Rosa|Rosa Gattorno|M\. Rosa|(aff|afeiç|afma|affect)\.?\s+M\.?$/.test(x.textContent));
+  let sg=tail.filter(x=>/Madre Rosa|Rosa Gattorno|M\. Rosa|Tornatore S\.$|(aff|afeiç|afma|affect)\.?\s+M\.?$/.test(x.textContent));
   if(!sg.length){const l=k[k.length-1];if(l&&l.tagName==='P'&&k.length>2&&!l.querySelector('em')&&l.textContent.trim().split(/\s+/).length<=6)sg=[l]}
   sg.forEach(x=>x.classList.add('fir'))}
 async function annotateLettere(txtEl){
