@@ -1653,6 +1653,10 @@ function fmtLettera(txt){
   const k=[...txt.children];if(!k.length)return;
   const ai=k.findIndex(x=>x.tagName==='P'&&/^A\.?\s?M\.?\s?F\.?$/.test(x.textContent.trim()));
   if(ai>=0)k[ai].classList.add('amf');
+  /* A.M.F. e firme «M. R.» intermedie (lettere con più parti/post scriptum) */
+  k.forEach((x,j)=>{if(x.tagName!=='P')return;const q=x.textContent.trim();
+    if(j>0&&/^A\.?\s?M\.?\s?F\.?$/.test(q))x.classList.add('amf');
+    else if(/^(Af{1,2}\.?(ma|\.ma)?\.?\s+)?(Sua\s+|Tua\s+)?M\.\s?R\.$/i.test(q))x.classList.add('fir')});
   /* sommario = primo paragrafo tutto in corsivo (con o senza A.M.F.) */
   const s0=k[0];
   if(s0&&s0.tagName==='P'){const em=[...s0.querySelectorAll(':scope>em')].map(x=>x.textContent).join('');const full=s0.textContent.trim();
