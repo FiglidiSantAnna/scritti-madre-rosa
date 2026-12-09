@@ -299,7 +299,7 @@ def parse_fondazioni_vol_2_5(sec_html, file_num):
 # automatica non riconosce (nome scritto in modo diverso): (id, id)
 MANUAL_SAME = [
     ('dest-2-31', 'dest-5-45'),    # Tornatore, Sr. Anna Maria Teresa (superiora)
-    ('dest-2-3', 'dest-5-8'),      # «Camusa» (refuso del vol. 2) = Camisa, Sr. Anna Francesca
+    ('dest-2-3', 'dest-5-8'),      # «Camisa» (refuso del vol. 2) = Camisa, Sr. Anna Francesca
     ('dest-8-30', 'dest-11-41'),   # Leone XIII = card. Gioacchino Pecci
 ]
 
