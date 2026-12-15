@@ -988,9 +988,15 @@ function mapInfo(n,id){mapData().then(D=>{const p=D.places.find(x=>x.n===n),x=p&
   openSheet(`<div class="scheda-persona"><h4>${esc(p.n)}</h4><p><b>${esc(x.t)}</b>${x.y?' · '+esc(x.y):''}</p><p>${esc(x.txt)}</p></div>`)})}
 function mapOpenN(n){mapData().then(D=>{const p=D.places.find(x=>x.n===n);if(p)mapOpen(p)})}
 function mapOpen(p,grp){
-  const one=(p,h)=>{const f=p.f.filter(x=>x.v<=_mapV);return `${h?`<h4>${esc(p.n)}</h4>`:''}<div class="scheda-refs">${f.map(x=>`<button class="ref-btn" onclick="${x.txt?`mapInfo(${esc(JSON.stringify(p.n))},${esc(JSON.stringify(x.id))})`:`openPersonaSheet('${x.id}')`}">${esc(x.t)} <span class="muted" style="font-size:12px">· ${x.y?esc(x.y):esc(T().mapLet)+' '+MAP_VOL[x.v]}</span></button>`).join('')}</div>`};
+  const one=(p,h)=>{const f=p.f.filter(x=>x.v<=_mapV);return `${h?`<h4>${esc(p.n)}</h4>`:''}<div class="scheda-refs">${f.map(x=>`<button class="ref-btn" onclick="${x.txt?`mapInfo(${esc(JSON.stringify(p.n))},${esc(JSON.stringify(x.id))})`:`openPersonaSheet('${x.id}')`}">${esc(x.t)} <span class="muted" style="font-size:12px">· ${x.y?esc(x.y):esc(T().mapLet)+' '+MAP_VOL[x.v]}</span></button>`).join('')}</div><div class="muted mdate" data-pl="${esc(p.n)}" style="font-size:12.5px;margin:2px 0 8px"></div>`};
   openSheet(`<div class="scheda-persona">${grp?`<h4>${esc(T().mapNear||'Case vicine')}</h4>`+grp.map(q=>`<p style="margin:12px 0 4px;font-weight:700;color:var(--gold)">${esc(q.n)}</p>`+one(q,false)).join(''):one(p,true).replace('<div class="scheda-refs">','<div class="scheda-refs">')}</div>`);
-  $('#sheet').scrollTop=0}
+  $('#sheet').scrollTop=0;
+  mapDates().then(M=>document.querySelectorAll('#sheet .mdate').forEach(el=>{const a=M[el.dataset.pl];if(a&&a.length)el.textContent=({it:'Date di fondazione',pt:'Datas de fundação',es:'Fechas de fundación',en:'Founding dates'}[LANG]||'')+': '+a.map(([y,k])=>dlabel(+k.slice(0,2),+k.slice(3))+(LANG==='es'||LANG==='pt'?' de ':' ')+y).join(' · ')}))}
+/* date delle fondazioni (dalle voci «Nuova fondazione» di Oggi) per la Mappa delle case */
+let _MD;function mapDates(){return _MD||(_MD=Promise.all([mapData(),getJSON('data/oggi_extra.it.json').catch(()=>({}))]).then(([D,X])=>{const M={};if(!D)return M;
+  Object.keys(X).forEach(k=>{if(k[0]==='@')return;X[k].forEach(e=>{if(!e[0]||!/^Nuova fondazione:/.test(e[1]))return;const n=e[1].split(':').slice(1).join(':').trim(),b=n.split(/ - |, /)[0].toLowerCase();
+    D.places.forEach(p=>{const q=p.n.toLowerCase();if(q===b||q.startsWith(b+' ')||b.startsWith(q+' '))(M[p.n]||(M[p.n]=[])).push([e[0],k])})})});
+  Object.values(M).forEach(a=>a.sort((x,y)=>x[0]-y[0]));return M}))}
 
 
 /* ── quiz ── */
