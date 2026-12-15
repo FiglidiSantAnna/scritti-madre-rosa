@@ -480,7 +480,8 @@ const CRONO={};
 function crono(){const it=()=>getJSON('data/cronologia.json').catch(()=>({}));return CRONO[LANG]||(CRONO[LANG]=LANG==='it'?it():getJSON('data/cronologia.'+LANG+'.json').catch(it))}
 const OXTRA={};
 function oggiExtra(){return OXTRA[LANG]||(OXTRA[LANG]=getJSON('data/oggi_extra.'+LANG+'.json').catch(()=>({})))}
-async function dayList(k){const [C,X]=await Promise.all([crono(),oggiExtra()]);const a=(C[k]||[]).slice(),b=X[k]||[];if(!b.length)return a;return a.concat(b).map((e,i)=>[e,i]).sort((p,q)=>p[0][0]-q[0][0]||p[1]-q[1]).map(p=>p[0])}
+async function dayTexts(k){const X=await oggiExtra();return (X[k]||[]).filter(e=>e[4]==='t')}
+async function dayList(k){const [C,X]=await Promise.all([crono(),oggiExtra()]);const a=(C[k]||[]).slice(),b=(X[k]||[]).filter(e=>e[4]!=='t');if(!b.length)return a;return a.concat(b).map((e,i)=>[e,i]).sort((p,q)=>p[0][0]-q[0][0]||p[1]-q[1]).map(p=>p[0])}
 const dkey=(m,d)=>String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
 const dlabel=(m,d)=>new Date(2024,m-1,d).toLocaleDateString(LANG,{day:'numeric',month:'long'});
 function levHtml(list,nowY){return list.map(([y,t,f,r])=>`<div class="lev"><span class="y">${y}</span><span class="x">${esc(t)}${f&&LANG!=='it'?' <span class="muted" style="font-size:11px">(IT)</span>':''}${nowY?`<span class="ag">${esc(T().ago.replace('{n}',nowY-y))}</span>`:''}${r?`<button class="chip" style="margin-left:6px" onclick="${nowY?`goRead('${r.w}',${r.i}${r.h?','+esc(JSON.stringify(r.h)):''})`:`${r.h?'PENDING_HL='+esc(JSON.stringify(r.h))+';':''}closeSheet();location.hash='#r-${r.w}-${r.i}'`}">${esc(T().readSrc)}</button>`:''}</span></div>`).join('')}
@@ -650,9 +651,12 @@ async function openToday(off){
   if(DAYOFF===0){const t=await (TODAY||(TODAY=dayThought()));if(my!==DAYOFF)return;
     if(t)h+=`<h4 style="margin-top:20px">${esc(T().thought)}</h4><div class="txt"><blockquote style="margin:.4em 0">«${esc(t.t)}»</blockquote><p class="nota">${esc(t.src)}</p></div><div style="text-align:center;margin-top:6px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn sec" onclick="goRead('${t.w||'fili'}',${t.i})">${esc(T().readSrc)}</button><button class="btn" onclick="_Q=null;openShareQuote()">↗ ${esc(T().share)}</button></div>`;
     h+=`<div style="text-align:center;margin-top:14px">${prayLink(1)}</div>`}
-  h+=`<h4 style="margin-top:20px">${esc(T().onDay)}</h4><div id="onday"><span class="spin"></span></div>`;
+  h+=`<div id="ontext"></div>`;h+=`<h4 style="margin-top:20px">${esc(T().onDay)}</h4><div id="onday"><span class="spin"></span></div>`;
   openSheet(h);$('#sheet').scrollTop=0;
   const list=await dayList(dkey(mo,d));if(my!==DAYOFF)return;
+  const tx=await dayTexts(dkey(mo,d));const tb=document.getElementById('ontext');
+  if(tb&&tx.length){const TL={it:'Dai testi di Madre Rosa in questo giorno',pt:'Dos textos de Madre Rosa neste dia',es:'De los textos de Madre Rosa en este día',en:'From Mother Rosa’s texts on this day'}[LANG]||'';const WN={it:'Memorie',pt:'Memórias',es:'Memorias',en:'Memoirs'}[LANG];
+    tb.innerHTML=`<h4 style="margin-top:20px">${esc(TL)}</h4><ul class="bm">${tx.map(e=>`<li><button class="go" onclick="goRead('${e[3].w}',${e[3].i}${e[3].h?','+esc(JSON.stringify(e[3].h)):''})"><div style="font-size:16px"><b style="color:var(--gold);font-family:var(--sans);font-size:13px">${e[0]}</b> · ${esc(WN)} — ${esc(e[1])}</div><div class="muted">${esc(e[5]||'')}</div></button></li>`).join('')}</ul>`}
   const lb=document.getElementById('onlife');
   if(lb)lb.innerHTML=list.length?levHtml(list,now.getFullYear())+`<p class="muted" style="font-size:12px;margin-top:8px">${esc(T().cronoSrc)}</p>`:`<div class="muted">${esc(T().noLife)}</div>`;
   const usedLetterIdx=new Set(list.filter(it=>it[3]&&it[3].w==='lettere').map(it=>it[3].i));
