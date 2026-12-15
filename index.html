@@ -478,6 +478,9 @@ function openLettersYear(y){store.set('lmode','year');OPEN_G=String(y);location.
 /* ---- Cronologia della vita (dalle Memorie) */
 const CRONO={};
 function crono(){const it=()=>getJSON('data/cronologia.json').catch(()=>({}));return CRONO[LANG]||(CRONO[LANG]=LANG==='it'?it():getJSON('data/cronologia.'+LANG+'.json').catch(it))}
+const OXTRA={};
+function oggiExtra(){return OXTRA[LANG]||(OXTRA[LANG]=getJSON('data/oggi_extra.'+LANG+'.json').catch(()=>({})))}
+async function dayList(k){const [C,X]=await Promise.all([crono(),oggiExtra()]);const a=(C[k]||[]).slice(),b=X[k]||[];if(!b.length)return a;return a.concat(b).map((e,i)=>[e,i]).sort((p,q)=>p[0][0]-q[0][0]||p[1]-q[1]).map(p=>p[0])}
 const dkey=(m,d)=>String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
 const dlabel=(m,d)=>new Date(2024,m-1,d).toLocaleDateString(LANG,{day:'numeric',month:'long'});
 function levHtml(list,nowY){return list.map(([y,t,f,r])=>`<div class="lev"><span class="y">${y}</span><span class="x">${esc(t)}${f&&LANG!=='it'?' <span class="muted" style="font-size:11px">(IT)</span>':''}${nowY?`<span class="ag">${esc(T().ago.replace('{n}',nowY-y))}</span>`:''}${r?`<button class="chip" style="margin-left:6px" onclick="${nowY?`goRead('${r.w}',${r.i})`:`closeSheet();location.hash='#r-${r.w}-${r.i}'`}">${esc(T().readSrc)}</button>`:''}</span></div>`).join('')}
@@ -550,7 +553,7 @@ async function home(){
   h+=`<div class="foot">${esc(T().foot)}<br>${esc(T().about)}: <a href="#" onclick="openAbout();return false">ⓘ</a></div>`;
   $('#main').innerHTML=h;
   document.querySelectorAll('details.shelf').forEach(d=>d.addEventListener('toggle',()=>{const s=store.get('shelf2',{});s[d.dataset.c]=d.open?1:0;store.set('shelf2',s)}));
-  crono().then(C=>{const n=new Date(),list=C[dkey(n.getMonth()+1,n.getDate())]||[];const el=$('#life');if(!el||!list.length)return;
+  (()=>{const n=new Date();return dayList(dkey(n.getMonth()+1,n.getDate())).then(list=>({n,list}))})().then(({n,list})=>{const el=$('#life');if(!el||!list.length)return;
     el.style.display='';el.innerHTML=`<div class="lbl">${esc(T().onLife)}</div><div class="d">${esc(dlabel(n.getMonth()+1,n.getDate()))}</div>${levHtml(list.slice(0,3),n.getFullYear())}<div style="text-align:right;margin-top:6px"><button class="btn sec" onclick="openToday()">${esc(list.length>3?T().seeAll+' ('+list.length+')':T().dToday)}</button></div>`});
   TODAY=dayThought();
   TODAY.then(t=>{if(!t)return;const el=$('#thought');if(!el)return;el.style.display='';
@@ -649,7 +652,7 @@ async function openToday(off){
     h+=`<div style="text-align:center;margin-top:14px">${prayLink(1)}</div>`}
   h+=`<h4 style="margin-top:20px">${esc(T().onDay)}</h4><div id="onday"><span class="spin"></span></div>`;
   openSheet(h);$('#sheet').scrollTop=0;
-  const C=await crono();if(my!==DAYOFF)return;const list=C[dkey(mo,d)]||[];
+  const list=await dayList(dkey(mo,d));if(my!==DAYOFF)return;
   const lb=document.getElementById('onlife');
   if(lb)lb.innerHTML=list.length?levHtml(list,now.getFullYear())+`<p class="muted" style="font-size:12px;margin-top:8px">${esc(T().cronoSrc)}</p>`:`<div class="muted">${esc(T().noLife)}</div>`;
   const usedLetterIdx=new Set(list.filter(it=>it[3]&&it[3].w==='lettere').map(it=>it[3].i));
