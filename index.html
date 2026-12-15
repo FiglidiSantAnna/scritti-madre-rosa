@@ -670,10 +670,13 @@ async function openToday(off){
     box().innerHTML=hits.length?`<ul class="bm">${hits.map(([f,e,i])=>`<li><button class="go" onclick="goRead('lettere',${i})"><div style="font-size:16px"><b style="color:var(--gold);font-family:var(--sans);font-size:13px">${esc(f.y||'—')}</b> · ${esc(f.to)}</div><div class="muted">${esc(lClean(e.s))}</div></button></li>`).join('')}</ul>`:`<div class="muted">${esc(T().noDay)}</div>`;
   }catch(x){if(box())box().innerHTML=`<div class="muted">${esc(T().err)}</div>`}
 }
+/* cronologia + voci di «Oggi» (fondazioni, causa, brani delle Memorie con data) per la Linea del tempo */
+async function cronoAll(){const [C,X]=await Promise.all([crono(),oggiExtra()]);const R={};Object.keys(C).forEach(k=>{R[k]=C[k].slice()});
+  Object.keys(X).forEach(k=>{if(k[0]==='@')return;(R[k]||(R[k]=[])).push(...X[k].filter(e=>e[0]).map(e=>[e[0],e[1],0,e[3]]))});return R}
 async function openYearCrono(y){
-  const C=await crono();const rows=[];
+  const C=await cronoAll();const rows=[];
   Object.keys(C).sort().forEach(k=>C[k].forEach(([yy,t,f,r])=>{if(yy===y)rows.push([k,t,f,r])}));
-  openSheet(`<h4>${esc(T().crono)} · ${y}</h4>${rows.map(([k,t,f,r])=>`<div class="lev"><span class="y" style="min-width:92px;font-size:12.5px">${esc(dlabel(+k.slice(0,2),+k.slice(3)))}</span><span class="x">${esc(t)}${f&&LANG!=='it'?' <span class="muted" style="font-size:11px">(IT)</span>':''}${r?`<button class="chip" style="margin-left:6px" onclick="closeSheet();location.hash='#r-${r.w}-${r.i}'">${esc(T().readSrc)}</button>`:''}</span></div>`).join('')}<p class="muted" style="font-size:12px;margin-top:8px">${esc(T().cronoSrc)}</p>`);$('#sheet').scrollTop=0;
+  openSheet(`<h4>${esc(T().crono)} · ${y}</h4>${rows.map(([k,t,f,r])=>`<div class="lev"><span class="y" style="min-width:92px;font-size:12.5px">${esc(dlabel(+k.slice(0,2),+k.slice(3)))}</span><span class="x">${esc(t)}${f&&LANG!=='it'?' <span class="muted" style="font-size:11px">(IT)</span>':''}${r?`<button class="chip" style="margin-left:6px" onclick="closeSheet();goRead('${r.w}',${r.i}${r.h?','+esc(JSON.stringify(r.h)):''})">${esc(T().readSrc)}</button>`:''}</span></div>`).join('')}<p class="muted" style="font-size:12px;margin-top:8px">${esc(T().cronoSrc)}</p>`);$('#sheet').scrollTop=0;
 }
 function openResume(){
   const last=store.get('last',null),bms=store.get('bm',[]);
@@ -1479,7 +1482,7 @@ async function timelineView(){
     ix.toc.forEach((e,i)=>{const m=(e.t||'').match(/\b(18\d\d)(?:\s*-\s*(18\d\d))?\b/);if(!m)return;const a=+m[1],b=m[2]?+m[2]:a;
       for(let y=a;y<=b;y++){if(seen[y])continue;seen[y]=1;yr(y).chips.push(`<button class="chip" onclick="location.hash='#r-${id}-${i}'">${esc(label||wTitle(w))}</button>`)}})}catch(e){}};
   await scan('memorie');await scan('circolari');
-  try{const C=await crono();const n={};Object.values(C).forEach(l=>l.forEach(([y])=>{n[y]=(n[y]||0)+1}));
+  try{const C=await cronoAll();const n={};Object.values(C).forEach(l=>l.forEach(([y])=>{n[y]=(n[y]||0)+1}));
     Object.keys(n).forEach(y=>yr(+y).chips.unshift(`<button class="chip fill" onclick="openYearCrono(${y})">${esc(T().crono)} · ${n[y]}</button>`))}catch(e){}
   const lw=W('lettere');
   if(lw&&lw.langs.it){try{const ix=await index(lw,'it');const n={};ix.toc.forEach(e=>{const y=lInfo(e).y;if(y)n[y]=(n[y]||0)+1});
