@@ -753,7 +753,7 @@ async function reader(id,i,hl){
   const txt=$('#txt');
   try{applyUserHl(txt,id,i)}catch(e){}
   crossLinks(id,i,s,txt).catch(()=>{});
-  if(hl){highlight(txt,hl)}
+  if(hl){highlight(txt,hl);const rh=()=>{if(!txt.querySelector('mark'))highlight(txt,hl)};setTimeout(rh,150);setTimeout(rh,900)}
   else{const p=store.get('pos.'+id,null);
     if(p&&p.i===i&&p.y)requestAnimationFrame(()=>window.scrollTo(0,p.y*(document.body.scrollHeight-innerHeight)));else window.scrollTo(0,0)}
   if(RESTORE_Y!=null){const y=RESTORE_Y;RESTORE_Y=null;setTimeout(()=>scrollTo(0,y),80);setTimeout(()=>scrollTo(0,y),450)}
