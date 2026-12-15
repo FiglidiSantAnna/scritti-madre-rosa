@@ -158,6 +158,54 @@ details.grp[open] summary::after{content:"－"}
 .footnote-ref sup{font-size:.68em}
 em.xl{cursor:pointer;color:var(--wine);text-decoration:underline dotted;text-underline-offset:3px}em.xl::after{content:' ›';font-style:normal;font-weight:700}
 .qo{display:block;width:100%;text-align:left;padding:13px 14px;margin:8px 0;border:1px solid var(--line);border-radius:12px;background:var(--paper);font-size:16px;line-height:1.35}.qo.ok{border-color:#3f7a4f;background:#e4f1e6;color:#1f4a2c}.qo.no{border-color:#a33;background:#f6e1e1;color:#6b1c1c}body.dark .qo.ok{background:#1f3a27;color:#bfe3c8}body.dark .qo.no{background:#3d1f22;color:#f1c4c4}.qfb{margin-top:12px;font-family:var(--sans);font-size:14px;line-height:1.45}
+/* quiz grafica */
+.qhero{text-align:center;margin:6px 0 14px;padding:18px 14px 16px;border-radius:18px;background:linear-gradient(160deg,var(--wine),var(--wine2));color:#fff;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(80,20,30,.25)}
+.qhero:before{content:"";position:absolute;inset:6px;border:1px solid rgba(217,191,127,.55);border-radius:13px;pointer-events:none}
+.qhero h2{margin:6px 0 2px;font-weight:500;font-size:26px;color:#fff}.qhero .s{color:#ecdcc0;font-size:14px}
+.qcross{width:54px;height:54px;margin:0 auto;color:var(--gold2)}.qcross svg{width:100%;height:100%}
+.qbest{display:inline-block;margin-top:10px;font-family:var(--sans);font-size:12.5px;padding:4px 12px;border-radius:14px;background:rgba(0,0,0,.22);color:var(--gold2)}
+.qpick{font-family:var(--sans);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-align:center;margin:4px 0 10px}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qm{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:14px 13px;border-radius:16px;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold2);box-shadow:0 1px 3px rgba(80,50,20,.08);transition:transform .15s,box-shadow .15s;min-width:0}
+.qm:active{transform:scale(.97)}
+.qm.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;background:linear-gradient(135deg,var(--paper),var(--bg));border-top-color:var(--wine)}
+.qmi{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--wine);color:var(--gold2)}
+.qmi svg,.qtag svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.qmt b{display:block;font-weight:600;font-size:16.5px;color:var(--ink);line-height:1.2}.qmt i{display:block;font-style:normal;font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:3px;line-height:1.3}
+.qtop{display:flex;justify-content:space-between;align-items:center;font-family:var(--sans);margin:2px 2px 8px}
+.qtag{display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:700}.qtag svg{width:16px;height:16px}
+.qcnt{font-size:13px;color:var(--muted);font-weight:600}
+.qprog{height:8px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:14px}.qprog i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .5s ease}
+.qcard{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--wine);border-radius:16px;padding:18px 18px 16px;margin-bottom:12px;box-shadow:0 2px 6px rgba(80,50,20,.08);animation:qin .35s ease both}
+.qq{font-size:20px;line-height:1.35;color:var(--wine);font-weight:500}
+.qbody{position:relative;margin-top:12px;padding:12px 14px 12px 34px;border-left:3px solid var(--gold2);background:var(--bg);border-radius:0 10px 10px 0;font-size:17.5px;line-height:1.55;font-style:italic}
+.qmark{position:absolute;left:8px;top:-2px;font-size:40px;color:var(--gold);line-height:1;font-style:normal}
+.qo{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 12px;margin:9px 0;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);font-size:16.5px;line-height:1.35;box-shadow:0 1px 2px rgba(80,50,20,.06);transition:transform .12s,opacity .3s,background .25s;animation:qin .35s ease both}
+.qo:nth-child(2){animation-delay:.05s}.qo:nth-child(3){animation-delay:.1s}.qo:nth-child(4){animation-delay:.15s}
+.qo:not(:disabled):active{transform:scale(.98)}
+.qo .ql{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-family:var(--sans);font-size:13px;font-weight:700;color:var(--wine);border:1.5px solid var(--wine)}
+.qo .qt{flex:1;min-width:0}.qo .qr{flex:none;width:24px;height:24px}.qo .qr svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.qo.ok{border-color:#3f7a4f;background:#e4f1e6;color:#1f4a2c;animation:qpop .45s ease}.qo.ok .ql{background:#3f7a4f;border-color:#3f7a4f;color:#fff}
+.qo.no{border-color:#a33;background:#f6e1e1;color:#6b1c1c;animation:qshake .4s ease}.qo.no .ql{background:#a33;border-color:#a33;color:#fff}
+.qo.dim{opacity:.5}
+body.dark .qo.ok{background:#1f3a27;color:#bfe3c8;border-color:#5aa56e}body.dark .qo.no{background:#3d1f22;color:#f1c4c4;border-color:#c0666a}
+.qfb{margin-top:14px;padding:12px 14px;border-radius:14px;font-family:var(--sans);font-size:14px;line-height:1.5;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--gold);animation:qin .3s ease both}
+.qfb.good{border-left-color:#3f7a4f}.qfb.bad{border-left-color:#a33}
+.qfh{display:flex;align-items:center;gap:8px;font-size:16px;margin-bottom:2px}.qfh svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.qfb.good .qfh{color:#3f7a4f}.qfb.bad .qfh{color:#a33}body.dark .qfb.good .qfh{color:#7cc68f}body.dark .qfb.bad .qfh{color:#e08a8e}
+.qsrc{margin-top:6px;font-size:12.5px;color:var(--muted);font-style:italic}
+.qact{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.qact.c{justify-content:center;margin-top:20px}.qact .btn{padding:11px 18px;font-size:15px}
+.qend{text-align:center;padding:10px 0 20px}
+.qring{position:relative;width:170px;height:170px;margin:8px auto 4px}.qring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.qring circle{fill:none;stroke-width:8}.qring .bg{stroke:var(--line)}.qring .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset 1.3s cubic-bezier(.2,.7,.2,1)}
+.qnum{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.qnum b{font-size:52px;font-weight:500;color:var(--wine);line-height:1}.qnum span{font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:4px}
+.qstars{font-size:32px;letter-spacing:.2em;margin:4px 0}.qstars span{color:var(--line);display:inline-block}.qstars span.on{color:var(--gold);animation:qstar .5s ease both}
+.qmsg{font-size:21px;color:var(--wine);margin:6px 8px 4px;line-height:1.3}.qsub{font-family:var(--sans);font-size:13px;color:var(--muted)}
+.qrec{display:inline-block;margin-top:10px;padding:5px 14px;border-radius:14px;background:var(--gold2);color:#4a3510;font-family:var(--sans);font-size:13px;font-weight:700}
+@keyframes qin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes qpop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes qshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes qstar{0%{transform:scale(.2) rotate(-40deg);opacity:0}70%{transform:scale(1.3)}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.qcard,.qo,.qfb,.qstars span,.qo.ok,.qo.no{animation:none!important}.qprog i,.qring .fg{transition:none!important}}
 .gov{position:fixed;inset:0;z-index:90;background:rgba(23,19,15,.6);display:flex;align-items:center;justify-content:center;padding:18px}.gbox{background:var(--paper);color:var(--ink);border-radius:20px;padding:18px 20px 22px;max-width:440px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.4)}.gtop{display:flex;justify-content:space-between;align-items:center;font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}.gtop button{font-size:13px;color:var(--muted);text-transform:none;letter-spacing:0;padding:4px 8px}.gbody{min-height:260px;padding:14px 2px;line-height:1.55}.gbody h2{font-weight:500;font-size:23px;color:var(--wine);margin:6px 0 10px;line-height:1.25}.gbody p{margin:0;font-size:17px}.gbody ul{margin:0;padding-left:20px;font-size:16.5px}.gbody li{margin:7px 0}.gorn{color:var(--gold);letter-spacing:.4em;text-align:center;font-size:20px;margin-top:6px}.gdots{display:flex;gap:7px;justify-content:center;margin:6px 0 14px}.gdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.gdots i.on{background:var(--wine)}
 .mapbox{position:relative;z-index:0;isolation:isolate}#lmap{height:62vh;min-height:340px;border-radius:10px;background:var(--bg);font-family:var(--sans)}.leaflet-tooltip{font-family:var(--sans);font-size:12px}body.dark .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.88) saturate(.8)}
 .mapbox{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:6px;margin:6px 0}.mapbox>svg{width:100%;height:auto;display:block;max-height:68vh}.land polygon{fill:var(--bg);stroke:var(--gold);stroke-width:1.2;stroke-linejoin:round}.dot{cursor:pointer}.maplg{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center;font-family:var(--sans);font-size:11px;color:var(--muted);margin:8px 0}.maplg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}.maprow{display:flex;gap:10px;align-items:center;font-family:var(--sans);font-size:12.5px;color:var(--muted);margin:8px 4px 0;flex-wrap:wrap}.maprow input{flex:1 1 100%;accent-color:var(--wine)}
@@ -1214,31 +1262,59 @@ async function quizBuild(mode){
       B.forEach((l,i)=>{if(qs.length>=10)return;while(pos[i]<l.length){if(take([l[pos[i]++]],1)){any=true;break}}});
       if(!any)break}}
   return _shuf(qs)}
+/* ── quiz: grafica ── */
+const QZX={
+ it:{pick:'Scegli un tema',d:{mix:'Un po’ di tutto',who:'Chi e dove',when:'Quando accadde',car:'Lo spirito del carisma',fon:'Case e opere',fam:'La famiglia spirituale',mem:'Dai ricordi di Madre Rosa'},again:'Rigioca',other:'Altro tema',rec:'Nuovo record!',pts:'risposte giuste',q10:'10 domande'},
+ pt:{pick:'Escolha um tema',d:{mix:'Um pouco de tudo',who:'Quem e onde',when:'Quando aconteceu',car:'O espírito do carisma',fon:'Casas e obras',fam:'A família espiritual',mem:'Das lembranças de Madre Rosa'},again:'Jogar de novo',other:'Outro tema',rec:'Novo recorde!',pts:'respostas certas',q10:'10 perguntas'},
+ es:{pick:'Elige un tema',d:{mix:'Un poco de todo',who:'Quién y dónde',when:'Cuándo ocurrió',car:'El espíritu del carisma',fon:'Casas y obras',fam:'La familia espiritual',mem:'De los recuerdos de Madre Rosa'},again:'Jugar de nuevo',other:'Otro tema',rec:'¡Nuevo récord!',pts:'respuestas correctas',q10:'10 preguntas'},
+ en:{pick:'Choose a theme',d:{mix:'A little of everything',who:'Who and where',when:'When it happened',car:'The spirit of the charism',fon:'Houses and works',fam:'The spiritual family',mem:'From Mother Rosa’s memories'},again:'Play again',other:'Another theme',rec:'New best!',pts:'correct answers',q10:'10 questions'}};
+const QZI={
+ mix:'<path d="M12 3l2.4 5.6L20 9l-4.2 3.9L17 19l-5-3-5 3 1.2-6.1L4 9l5.6-.4z"/>',
+ who:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M17 5.5a3 3 0 0 1 0 5.5M21 20c0-2.5-1.4-4.5-3.5-5.4"/>',
+ when:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ car:'<path d="M12 3v18M7 9h10"/><path d="M12 21c-3 0-5-2-5-4"/>',
+ fon:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10M10 20v-6h4v6"/>',
+ fam:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ mem:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/>'};
+const QZM=['mix','who','when','car','fon','fam','mem'];
+const QZN=k=>({mix:T().qzMix,who:T().qzWho,when:T().qzWhen,car:T().qzCar,fon:T().qzFon,fam:T().qzFam,mem:T().qzMem})[k];
+const qzSvg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${QZI[k]}</svg>`;
+const QZCROSS='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="1" opacity=".35"/><path d="M24 9v30M15 19h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><g stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".6"><path d="M24 1v4M24 43v4M1 24h4M43 24h4M8 8l3 3M37 37l3 3M40 8l-3 3M11 37l-3 3"/></g></svg>';
 function quizView(){
   renderBar(T().qzT,true);_QZ=null;
-  const best=store.get('quizbest',0);
-  $('#main').innerHTML=`<div class="whead"><h2>${esc(T().qzT)}</h2><div class="s">${esc(T().qzS)}</div></div>
-  <div class="chips" style="justify-content:center;margin:14px 0">${[['mix',T().qzMix],['who',T().qzWho],['when',T().qzWhen],['car',T().qzCar],['fon',T().qzFon],['fam',T().qzFam],['mem',T().qzMem]].map(([k,n])=>`<button class="chip ${k===_qzMode?'fill':''}" onclick="_qzMode='${k}';quizView()">${esc(n)}</button>`).join('')}</div>
-  <div style="text-align:center;margin:20px 0"><button class="btn" onclick="quizStart()">▶ ${esc(T().qzT)}</button></div>
-  ${best?`<div class="muted" style="text-align:center">${esc(T().qzBest)}: ${best}/10</div>`:''}`;window.scrollTo(0,0)}
+  const best=store.get('quizbest',0),X=QZX[LANG]||QZX.it;
+  const card=k=>`<button class="qm${k==='mix'?' wide':''}" onclick="_qzMode='${k}';quizStart()"><span class="qmi">${qzSvg(k)}</span><span class="qmt"><b>${esc(QZN(k))}</b><i>${esc(X.d[k])}</i></span></button>`;
+  $('#main').innerHTML=`<div class="qhero"><div class="qcross">${QZCROSS}</div><h2>${esc(T().qzT)}</h2><div class="s">${esc(T().qzS)}</div>${best?`<div class="qbest">★ ${esc(T().qzBest)}: <b>${best}/10</b></div>`:''}</div>
+  <div class="qpick">${esc(X.pick)} · ${esc(X.q10)}</div><div class="qgrid">${QZM.map(card).join('')}</div>`;window.scrollTo(0,0)}
 async function quizStart(){const qs=await quizBuild(_qzMode);if(!qs.length){$('#main').innerHTML=`<div class="notice">${esc(T().noRes)}</div>`;return}
   _QZ={qs,i:0,sc:0};quizShow()}
 function quizShow(){
-  const Z=_QZ,q=Z.qs[Z.i];
-  $('#main').innerHTML=`<div class="whead"><div class="s">${esc(T().qzQ)} ${Z.i+1} ${esc(T().qzOf)} ${Z.qs.length}</div><h2 style="font-size:19px">${esc(q.p)}</h2></div>
-  ${q.body?`<div class="card thought"><div style="font-size:17.5px;line-height:1.55;font-style:italic">${esc(q.body)}</div></div>`:''}
-  <div id="qzo">${q.o.map((o,k)=>`<button class="qo" data-k="${k}">${esc(o)}</button>`).join('')}</div><div id="qzf"></div>`;
+  const Z=_QZ,q=Z.qs[Z.i],n=Z.qs.length,L='ABCD';
+  $('#main').innerHTML=`<div class="qtop"><span class="qtag">${qzSvg(_qzMode)}${esc(QZN(_qzMode))}</span><span class="qcnt">${Z.i+1} ${esc(T().qzOf)} ${n}</span></div>
+  <div class="qprog" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${Z.i}"><i style="width:${Z.i/n*100}%"></i></div>
+  <div class="qcard"><div class="qq">${esc(q.p)}</div>${q.body?`<div class="qbody"><span class="qmark">“</span>${esc(q.body)}</div>`:''}</div>
+  <div id="qzo">${q.o.map((o,k)=>`<button class="qo" data-k="${k}"><span class="ql">${L[k]}</span><span class="qt">${esc(o)}</span><span class="qr"></span></button>`).join('')}</div><div id="qzf"></div>`;
+  requestAnimationFrame(()=>{const b=document.querySelector('.qprog i');if(b)b.style.width=(Z.i+1)/n*100+'%'});
+  window.scrollTo(0,0);
   document.querySelectorAll('#qzo .qo').forEach(b=>b.onclick=()=>{
     if(Z.done)return;Z.done=true;const ok=q.o[+b.dataset.k]===q.a;if(ok)Z.sc++;
-    document.querySelectorAll('#qzo .qo').forEach(x=>{if(q.o[+x.dataset.k]===q.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
-    const last=Z.i+1>=Z.qs.length;
-    $('#qzf').innerHTML=`<div class="qfb"><b>${esc(ok?T().qzOk:T().qzNo)}</b> ${ok?'':esc(T().qzAns)+' <b>'+esc(q.a)+'</b>.'}${q.src?`<div class="muted" style="margin-top:4px">${esc(q.src)}</div>`:''}</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${q.go?`<button class="btn sec" onclick="goRead('${q.go[0]}',${q.go[1]})">${esc(T().readSrc)}</button>`:''}<button class="btn" onclick="${last?'quizEnd()':'_QZ.i++;_QZ.done=false;quizShow()'}">${esc(last?T().qzEnd:T().qzNext)} ›</button></div>`;
+    const mark=(x,c,s)=>{x.classList.add(c);x.querySelector('.qr').innerHTML=s};
+    const CK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',XX='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    document.querySelectorAll('#qzo .qo').forEach(x=>{x.disabled=true;if(q.o[+x.dataset.k]===q.a)mark(x,'ok',CK);else if(x===b)mark(x,'no',XX);else x.classList.add('dim')});
+    const last=Z.i+1>=n;
+    $('#qzf').innerHTML=`<div class="qfb ${ok?'good':'bad'}"><div class="qfh">${ok?CK:XX}<b>${esc(ok?T().qzOk:T().qzNo)}</b></div>${ok?'':`<div>${esc(T().qzAns)} <b>${esc(q.a)}</b>.</div>`}${q.src?`<div class="qsrc">${esc(q.src)}</div>`:''}</div>
+    <div class="qact">${q.go?`<button class="btn sec" onclick="goRead('${q.go[0]}',${q.go[1]})">${esc(T().readSrc)}</button>`:''}<button class="btn" onclick="${last?'quizEnd()':'_QZ.i++;_QZ.done=false;quizShow()'}">${esc(last?T().qzEnd:T().qzNext)} ›</button></div>`;
     $('#qzf').scrollIntoView({block:'nearest',behavior:'smooth'})})}
-function quizEnd(){const Z=_QZ,n=Z.qs.length,r=Z.sc/n;
-  if(Z.sc>store.get('quizbest',0)&&n===10)store.set('quizbest',Z.sc);
-  $('#main').innerHTML=`<div class="whead"><h2>${Z.sc} ${esc(T().qzOf)} ${n}</h2><div class="s">${esc(r>=.8?T().qzR3:r>=.5?T().qzR2:T().qzR1)}</div></div>
-  <div style="text-align:center;margin:26px 0"><button class="btn" onclick="quizStart()">↻ ${esc(T().qzAgain)}</button> <button class="btn sec" onclick="quizView()">${esc(T().qzT)}</button></div>`;window.scrollTo(0,0)}
+function quizEnd(){const Z=_QZ,n=Z.qs.length,r=Z.sc/n,X=QZX[LANG]||QZX.it;
+  const prev=store.get('quizbest',0),isBest=n===10&&Z.sc>prev&&Z.sc>0;
+  if(Z.sc>prev&&n===10)store.set('quizbest',Z.sc);
+  const C=2*Math.PI*52,stars=r>=.8?3:r>=.5?2:1;
+  $('#main').innerHTML=`<div class="qend"><div class="qring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" style="stroke-dasharray:${C};stroke-dashoffset:${C}" data-to="${C*(1-r)}"/></svg><div class="qnum"><b>${Z.sc}</b><span>${esc(T().qzOf)} ${n}</span></div></div>
+  <div class="qstars">${[1,2,3].map(i=>`<span class="${i<=stars?'on':''}" style="animation-delay:${.5+i*.18}s">★</span>`).join('')}</div>
+  <div class="qmsg">${esc(r>=.8?T().qzR3:r>=.5?T().qzR2:T().qzR1)}</div>
+  <div class="qsub">${Z.sc} ${esc(X.pts)} · ${esc(QZN(_qzMode))}</div>${isBest?`<div class="qrec">✦ ${esc(X.rec)}</div>`:''}
+  <div class="qact c"><button class="btn" onclick="quizStart()">↻ ${esc(X.again)}</button><button class="btn sec" onclick="quizView()">${esc(X.other)}</button></div></div>`;
+  window.scrollTo(0,0);requestAnimationFrame(()=>requestAnimationFrame(()=>{const f=document.querySelector('.qring .fg');if(f)f.style.strokeDashoffset=f.dataset.to}))}
 
 
 /* ── guida al primo uso ── */
