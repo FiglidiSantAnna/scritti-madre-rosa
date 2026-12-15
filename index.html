@@ -1038,7 +1038,10 @@ async function mapViewSvg(){
       return `<g class="dot" data-k="${k}"><circle cx="${X(p.lon)}" cy="${Y(p.lat)}" r="${(5+Math.min(f.length,6)*1.1).toFixed(1)}" fill="${col(e)}" fill-opacity=".85" stroke="#fff" stroke-width="1.2"/><circle cx="${X(p.lon)}" cy="${Y(p.lat)}" r="16" fill="transparent"/></g>`}).join('');
     document.querySelectorAll('#dots .dot').forEach(g=>g.onclick=()=>{const p=it[+g.dataset.k],px=+X(p.lon),py=+Y(p.lat);const grp=it.filter(q=>q.f.some(f=>f.v<=_mapV)&&Math.hypot(+X(q.lon)-px,+Y(q.lat)-py)<=11);mapOpen(p,grp.length>1?grp:null)});
     $('#mapout').innerHTML=out.filter(p=>p.f.some(f=>f.v<=v)).length?`<h4>${esc(T().mapOut)}</h4><div class="chips">${out.filter(p=>p.f.some(f=>f.v<=v)).map(p=>`<button class="chip fill" onclick='mapOpenN(${JSON.stringify(p.n)})'>${esc(p.n)}</button>`).join('')}</div>`:''};
-  draw();$('#mapr').oninput=e=>{_mapV=+e.target.value;draw()};
+  const openAt=pt=>{const S=mapSites(P).filter(q=>q.f.some(f=>f.v<=_mapV)).map(q=>({q,d:m.latLngToContainerPoint([q.lat,q.lon]).distanceTo(pt)})).filter(x=>x.d<=24).sort((a,b)=>a.d-b.d);
+    if(!S.length)return;const near=S.filter(x=>x.d<=S[0].d+11).map(x=>x.q);mapOpen(near[0],near.length>1?near:null)};
+  m.on('click',e=>openAt(e.containerPoint));
+    draw();$('#mapr').oninput=e=>{_mapV=+e.target.value;draw()};
   window.scrollTo(0,0)}
 /* mappa reale: Leaflet + OpenStreetMap (librerie in vendor/leaflet, punti da data/mappa.json) */
 let _lm=null,_LL=null;
@@ -1065,13 +1068,16 @@ async function mapView(){
     const S=mapSites(P).filter(q=>q.f.some(f=>f.v<=v));
     S.forEach(p=>{const f=p.f.filter(f=>f.v<=v);const e=Math.min(...f.map(x=>x.v));
       const mk=L.circleMarker([p.lat,p.lon],{radius:6+Math.min(f.length,6),color:'#fff',weight:1.5,fillColor:col(e),fillOpacity:.9,bubblingMouseEvents:false}).addTo(layer);
-      mk.bindTooltip(p.n+(f.length===1&&f[0].a?' · '+f[0].a:''),{direction:'top',offset:[0,-4]});
+      if(!L.Browser.mobile)mk.bindTooltip(p.n+(f.length===1&&f[0].a?' · '+f[0].a:''),{direction:'top',offset:[0,-4]});
       mk.on('click',()=>{const pt=m.latLngToContainerPoint([p.lat,p.lon]);
         const grp=S.filter(q=>m.latLngToContainerPoint([q.lat,q.lon]).distanceTo(pt)<=11);
         mapOpen(p,grp.length>1?grp:null)})});
     const o=out.filter(p=>p.f.some(f=>f.v<=v));
     $('#mapout').innerHTML=o.length?`<h4>${esc(T().mapOut)}</h4><div class="chips">${o.map(p=>`<button class="chip fill" onclick='mapFlyN(${JSON.stringify(p.n)})'>${esc(p.n)}</button>`).join('')}</div>`:''};
-  draw();$('#mapr').oninput=e=>{_mapV=+e.target.value;draw()};
+  const openAt=pt=>{const S=mapSites(P).filter(q=>q.f.some(f=>f.v<=_mapV)).map(q=>({q,d:m.latLngToContainerPoint([q.lat,q.lon]).distanceTo(pt)})).filter(x=>x.d<=24).sort((a,b)=>a.d-b.d);
+    if(!S.length)return;const near=S.filter(x=>x.d<=S[0].d+11).map(x=>x.q);mapOpen(near[0],near.length>1?near:null)};
+  m.on('click',e=>openAt(e.containerPoint));
+    draw();$('#mapr').oninput=e=>{_mapV=+e.target.value;draw()};
   $('#mapIt').onclick=()=>m.fitBounds(IT,{padding:[6,6]});
   $('#mapWd').onclick=()=>m.fitBounds([[-20,-67],[47,43]],{padding:[6,6]});
   setTimeout(()=>m.invalidateSize(),60);window.scrollTo(0,0)}
