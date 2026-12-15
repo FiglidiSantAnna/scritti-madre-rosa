@@ -233,6 +233,7 @@ mark{background:var(--hl);color:inherit;border-radius:2px}mark.uh{background:#f3
 .scheda-persona .scheda-refs h5{font-size:13px;font-weight:600;color:var(--wine);margin:.8em 0 .3em;text-transform:uppercase;letter-spacing:.04em}
 .scheda-persona .scheda-refs .ref-btn{display:block;width:100%;text-align:left;background:none;border:none;padding:5px 0;cursor:pointer;font:inherit;font-size:13.5px;color:var(--link);border-bottom:1px solid var(--line)}
 .scheda-persona .scheda-refs .ref-btn:last-child{border-bottom:none}
+.scheda-persona .scheda-refs>div{border-bottom:1px solid var(--line)}.scheda-persona .scheda-refs>div:last-child{border-bottom:none}.scheda-persona .scheda-refs>div .ref-btn{border-bottom:none}
 .scheda-persona .scheda-refs .ref-btn:hover{color:var(--wine)}
 .row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-family:var(--sans);font-size:15px;gap:12px}
 .seg{display:flex;border:1px solid var(--line);border-radius:18px;overflow:hidden}
@@ -1012,6 +1013,12 @@ document.addEventListener('click',e=>{
 let _MAP=null,_mapV=8;
 function mapData(){return _MAP||(_MAP=fetch('data/mappa.json').then(r=>r.json()).catch(()=>null))}
 const MAP_VOL={1:'1864-70',2:'1870-72',3:'1873-74',4:'1875-77',5:'1878-79',6:'1880-81',7:'1882-83',8:'1884-1900',9:'1991→'},MAP_END={1:'1870',2:'1872',3:'1874',4:'1877',5:'1879',6:'1881',7:'1883',8:'1900',9:'oggi'};
+/* ogni casa con via propria (lat/lon sulla voce) ha il suo punto; le altre stanno nel punto del paese */
+function mapSites(P){const R=[];P.forEach(p=>{const g={};p.f.forEach(f=>{const k=f.lat?f.lat+','+f.lon:'p';(g[k]||(g[k]={n:p.n,lat:f.lat||p.lat,lon:f.lon||p.lon,f:[]})).f.push(f)});Object.values(g).forEach(x=>R.push(x))});return R}
+const MAP_MN={it:['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'],pt:['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],es:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],en:['January','February','March','April','May','June','July','August','September','October','November','December']};
+function mapFmtD(d){const [y,mo,da]=String(d).split('-'),N=(MAP_MN[LANG]||MAP_MN.it);if(!mo)return y;const mn=N[+mo-1];
+  if(LANG==='pt'||LANG==='es')return (da?(+da)+' de ':'')+mn+' de '+y;return (da?(+da)+' ':'')+mn+' '+y}
+const MAP_FD={it:'Fondazione',pt:'Fundação',es:'Fundación',en:'Founded'};
 async function mapViewSvg(){
   renderBar(T().mapT,true);const D=await mapData();
   if(!D){$('#main').innerHTML=`<div class="notice">${esc(T().err)}</div>`;return}
@@ -1055,11 +1062,12 @@ async function mapView(){
   m.attributionControl.setPrefix('Leaflet');const layer=L.layerGroup().addTo(m);
   const draw=()=>{const v=_mapV;layer.clearLayers();
     $('#mapyr').textContent='1864 → '+MAP_END[v]+' · '+P.reduce((a,p)=>a+p.f.filter(f=>f.v<=v).length,0)+' '+T().mapW;
-    P.forEach(p=>{const f=p.f.filter(f=>f.v<=v);if(!f.length)return;const e=Math.min(...f.map(x=>x.v));
+    const S=mapSites(P).filter(q=>q.f.some(f=>f.v<=v));
+    S.forEach(p=>{const f=p.f.filter(f=>f.v<=v);const e=Math.min(...f.map(x=>x.v));
       const mk=L.circleMarker([p.lat,p.lon],{radius:6+Math.min(f.length,6),color:'#fff',weight:1.5,fillColor:col(e),fillOpacity:.9,bubblingMouseEvents:false}).addTo(layer);
-      mk.bindTooltip(p.n,{direction:'top',offset:[0,-4]});
+      mk.bindTooltip(p.n+(f.length===1&&f[0].a?' · '+f[0].a:''),{direction:'top',offset:[0,-4]});
       mk.on('click',()=>{const pt=m.latLngToContainerPoint([p.lat,p.lon]);
-        const grp=P.filter(q=>q.f.some(f=>f.v<=_mapV)&&m.latLngToContainerPoint([q.lat,q.lon]).distanceTo(pt)<=11);
+        const grp=S.filter(q=>m.latLngToContainerPoint([q.lat,q.lon]).distanceTo(pt)<=11);
         mapOpen(p,grp.length>1?grp:null)})});
     const o=out.filter(p=>p.f.some(f=>f.v<=v));
     $('#mapout').innerHTML=o.length?`<h4>${esc(T().mapOut)}</h4><div class="chips">${o.map(p=>`<button class="chip fill" onclick='mapFlyN(${JSON.stringify(p.n)})'>${esc(p.n)}</button>`).join('')}</div>`:''};
@@ -1072,10 +1080,11 @@ function mapInfo(n,id){mapData().then(D=>{const p=D.places.find(x=>x.n===n),x=p&
   openSheet(`<div class="scheda-persona"><h4>${esc(p.n)}</h4><p><b>${esc(x.t)}</b>${x.y?' · '+esc(x.y):''}</p><p>${esc(x.txt)}</p></div>`)})}
 function mapOpenN(n){mapData().then(D=>{const p=D.places.find(x=>x.n===n);if(p)mapOpen(p)})}
 function mapOpen(p,grp){
-  const one=(p,h)=>{const f=p.f.filter(x=>x.v<=_mapV);return `${h?`<h4>${esc(p.n)}</h4>`:''}<div class="scheda-refs">${f.map(x=>`<button class="ref-btn" onclick="${x.txt?`mapInfo(${esc(JSON.stringify(p.n))},${esc(JSON.stringify(x.id))})`:`openPersonaSheet('${x.id}')`}">${esc(x.t)} <span class="muted" style="font-size:12px">· ${x.y?esc(x.y):esc(T().mapLet)+' '+MAP_VOL[x.v]}</span></button>`).join('')}</div><div class="muted mdate" data-pl="${esc(p.n)}" style="font-size:12.5px;margin:2px 0 8px"></div>`};
-  openSheet(`<div class="scheda-persona">${grp?`<h4>${esc(T().mapNear||'Case vicine')}</h4>`+grp.map(q=>`<p style="margin:12px 0 4px;font-weight:700;color:var(--gold)">${esc(q.n)}</p>`+one(q,false)).join(''):one(p,true).replace('<div class="scheda-refs">','<div class="scheda-refs">')}</div>`);
+  const fl=(x,single)=>{const a=[];if(x.a)a.push(esc(x.a));if(x.d)a.push(esc(MAP_FD[LANG]||MAP_FD.it)+': '+esc(mapFmtD(x.d)));return `<div class="muted fl" data-id="${esc(x.id)}" data-pl="${esc(single)}" data-d="${x.d?1:0}" style="font-size:12.5px;margin:0 0 8px 2px">${a.join(' · ')}</div>`};
+  const one=(p,h)=>{const f=p.f.filter(x=>x.v<=_mapV);return `${h?`<h4>${esc(p.n)}</h4>`:''}<div class="scheda-refs">${f.map(x=>`<div><button class="ref-btn" onclick="${x.txt?`mapInfo(${esc(JSON.stringify(p.n))},${esc(JSON.stringify(x.id))})`:`openPersonaSheet('${x.id}')`}">${esc(x.t)} <span class="muted" style="font-size:12px">· ${esc(T().mapLet)} ${MAP_VOL[x.v]}</span></button>${fl(x,f.length===1?p.n:'')}</div>`).join('')}</div>`};
+  openSheet(`<div class="scheda-persona">${grp?`<h4>${esc(T().mapNear||'Case vicine')}</h4>`+grp.map(q=>`<p style="margin:12px 0 4px;font-weight:700;color:var(--gold)">${esc(q.n)}</p>`+one(q,false)).join(''):one(p,true)}</div>`);
   $('#sheet').scrollTop=0;
-  mapDates().then(M=>document.querySelectorAll('#sheet .mdate').forEach(el=>{const a=M[el.dataset.pl];if(a&&a.length)el.textContent=({it:'Date di fondazione',pt:'Datas de fundação',es:'Fechas de fundación',en:'Founding dates'}[LANG]||'')+': '+a.map(([y,k])=>dlabel(+k.slice(0,2),+k.slice(3))+(LANG==='es'||LANG==='pt'?' de ':' ')+y).join(' · ')}))}
+  mapDates().then(M=>document.querySelectorAll('#sheet .fl[data-d="0"]').forEach(el=>{const a=M[el.dataset.pl];if(a&&a.length){const t=(el.textContent?el.textContent+' · ':'')+(MAP_FD[LANG]||MAP_FD.it)+': '+a.map(([y,k])=>mapFmtD(y+'-'+k)).join(' · ');el.textContent=t}}))}
 /* date delle fondazioni (dalle voci «Nuova fondazione» di Oggi) per la Mappa delle case */
 let _MD;function mapDates(){return _MD||(_MD=Promise.all([mapData(),getJSON('data/oggi_extra.it.json').catch(()=>({}))]).then(([D,X])=>{const M={};if(!D)return M;
   Object.keys(X).forEach(k=>{if(k[0]==='@')return;X[k].forEach(e=>{if(!e[0]||!/^Nuova fondazione:/.test(e[1]))return;const n=e[1].split(':').slice(1).join(':').trim(),b=n.split(/ - |, /)[0].toLowerCase();
