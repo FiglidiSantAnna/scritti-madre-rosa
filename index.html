@@ -442,7 +442,7 @@ function renderBar(title,canBack){
   $('#langs').innerHTML=LANGS.map(l=>`<button class="${l===LANG?'on':''}" data-l="${l}">${l.toUpperCase()}</button>`).join('');
 }
 $('#langs').onclick=e=>{const l=e.target.dataset.l;if(!l||l===LANG)return;LANG=l;store.set('lang',l);applyPrefs();route()};
-$('#back').onclick=()=>{const m=location.hash.match(/^#r-([a-z]+)-/);if(m&&RETSTACK.length){const e=RETSTACK.pop();RESTORE_Y=e.y;RET_TODAY=e.today;location.hash=e.h;return}if(m){location.hash='#w-'+m[1];return}if(history.length>1)history.back();else location.hash=''};
+$('#back').onclick=()=>{if(_QZ&&location.hash==='#quiz'){quizView();return}const m=location.hash.match(/^#r-([a-z]+)-/);if(m&&RETSTACK.length){const e=RETSTACK.pop();RESTORE_Y=e.y;RET_TODAY=e.today;location.hash=e.h;return}if(m){location.hash='#w-'+m[1];return}if(history.length>1)history.back();else location.hash=''};
 $('#bhome').onclick=()=>{location.hash=''};
 $('#bsearch').onclick=()=>{const m=location.hash.match(/^#(?:w|r)-([a-z]+)/);location.hash='#s'+(m?'-'+m[1]:'')};
 $('#bmenu').onclick=()=>openSettings();
