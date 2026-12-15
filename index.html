@@ -753,7 +753,9 @@ async function reader(id,i,hl){
   const txt=$('#txt');
   try{applyUserHl(txt,id,i)}catch(e){}
   crossLinks(id,i,s,txt).catch(()=>{});
-  if(hl){highlight(txt,hl);const rh=()=>{if(!txt.querySelector('mark'))highlight(txt,hl)};setTimeout(rh,150);setTimeout(rh,900)}
+  if(hl){highlight(txt,hl);let moved=false;const mv=()=>{moved=true};addEventListener('touchstart',mv,{once:true,passive:true});addEventListener('wheel',mv,{once:true,passive:true});
+    const goM=()=>{if(moved)return;if(!txt.querySelector('mark'))highlight(txt,hl);const m=txt.querySelector('mark');if(!m)return;const y=m.getBoundingClientRect().top+(window.pageYOffset||0)-innerHeight*0.3;window.scrollTo(0,Math.max(0,y))};
+    [120,400,900,1800].forEach(t=>setTimeout(goM,t))}
   else{const p=store.get('pos.'+id,null);
     if(p&&p.i===i&&p.y)requestAnimationFrame(()=>window.scrollTo(0,p.y*(document.body.scrollHeight-innerHeight)));else window.scrollTo(0,0)}
   if(RESTORE_Y!=null){const y=RESTORE_Y;RESTORE_Y=null;setTimeout(()=>scrollTo(0,y),80);setTimeout(()=>scrollTo(0,y),450)}
