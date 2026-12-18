@@ -463,7 +463,7 @@ function dayThought(){
           const x=lx.toc.findIndex(e=>e.t&&e.t.indexOf(m[1]+'. ')===0&&new RegExp('^\\S+\\s*'+vn+'\\b').test(e.g||''));if(x>=0)ki=x}}
       const e=ki!=null?lx.toc[ki]:null;
       if(e)return{t:q[ll]||q.it,src:letterSrc(e,ll),i:ki,w:'lettere'}}}catch(x){}
-    if(q.s)return{t:q[LANG]||q.it,src:q.s[LANG]||q.s.it}}
+    if(q.s)return{t:q[LANG]||q.it,src:q.s[LANG]||q.s.it,w:q.w,i:q.i,h:q.h&&(q.h[LANG]||q.h.it)}}
     return dayThoughtBase()})
 }
 function letterSrc(e,ll){
@@ -700,7 +700,7 @@ async function openToday(off){
   let h=`<div class="daynav"><button onclick="openToday(${DAYOFF-1})" aria-label="‹">‹</button><div class="dn">${esc(dlabel(mo,d))}</div><button onclick="openToday(${DAYOFF+1})" aria-label="›">›</button></div>`;
   h+=`<h4>${esc(T().onLife)}</h4><div id="onlife"><span class="spin"></span></div>`;
   if(DAYOFF===0){const t=await (TODAY||(TODAY=dayThought()));if(my!==DAYOFF)return;
-    if(t)h+=`<h4 style="margin-top:20px">${esc(T().thought)}</h4><div class="txt"><blockquote style="margin:.4em 0">«${esc(t.t)}»</blockquote><p class="nota">${esc(t.src)}</p></div><div style="text-align:center;margin-top:6px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn sec" onclick="goRead('${t.w||'fili'}',${t.i})">${esc(T().readSrc)}</button><button class="btn" onclick="_Q=null;openShareQuote()">↗ ${esc(T().share)}</button></div>`;
+    if(t)h+=`<h4 style="margin-top:20px">${esc(T().thought)}</h4><div class="txt"><blockquote style="margin:.4em 0">«${esc(t.t)}»</blockquote><p class="nota">${esc(t.src)}</p></div><div style="text-align:center;margin-top:6px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${t.i!=null?`<button class="btn sec" onclick="goRead('${t.w||'fili'}',${t.i}${t.h?','+esc(JSON.stringify(t.h)):''})">${esc(T().readSrc)}</button>`:''}<button class="btn" onclick="_Q=null;openShareQuote()">↗ ${esc(T().share)}</button></div>`;
     h+=`<div style="text-align:center;margin-top:14px">${prayLink(1)}</div>`}
   h+=`<div id="ontext"></div>`;h+=`<h4 style="margin-top:20px">${esc(T().onDay)}</h4><div id="onday"><span class="spin"></span></div>`;
   openSheet(h);$('#sheet').scrollTop=0;
