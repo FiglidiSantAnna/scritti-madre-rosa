@@ -453,8 +453,8 @@ let _CIT=null;
 function citazioni(){return _CIT||(_CIT=fetch('data/citazioni.json').then(r=>r.json()).catch(()=>null))}
 function inWin(w,d){const k=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return w[0]<=w[1]?(k>=w[0]&&k<=w[1]):(k>=w[0]||k<=w[1])}
 let _GIO=null;function giorni(){return _GIO||(_GIO=fetch('data/pensieri_giorno.json').then(r=>r.json()).catch(()=>null))}
-function dayThought(){
-  const d0=new Date(),gk=(d0.getMonth()+1)+'-'+d0.getDate();
+function dayThought(dd){
+  const d0=dd||new Date(),gk=(d0.getMonth()+1)+'-'+d0.getDate();
   return giorni().then(async G=>{
     const q=G&&G[gk];
     if(q){try{const lw=W('lettere');if(lw){const ll=effLang(lw,LANG),lx=await index(lw,ll);let ki=q.k;
@@ -464,7 +464,7 @@ function dayThought(){
       const e=ki!=null?lx.toc[ki]:null;
       if(e)return{t:q[ll]||q.it,src:letterSrc(e,ll),i:ki,w:'lettere'}}}catch(x){}
     if(q.s)return{t:q[LANG]||q.it,src:q.s[LANG]||q.s.it,w:q.w,i:q.i,h:q.h&&(q.h[LANG]||q.h.it)}}
-    return dayThoughtBase()})
+    return dayThoughtBase(d0)})
 }
 function letterSrc(e,ll){
   const lab={it:'Lettera',pt:'Carta',es:'Carta',en:'Letter'}[ll]||'Lettera';
@@ -477,12 +477,12 @@ let _ALT=null;function altriPensieri(){return _ALT||(_ALT=fetch('data/pensieri_a
 async function altriPensiero(n){try{const A=await altriPensieri();if(!A||!A.length)return null;const q=A[n%A.length],w2=W(q.w);if(!w2)return null;
   const l2=effLang(w2,LANG),ix2=await index(w2,l2),i2=q.s[l2]!=null?q.s[l2]:q.s.it,e=ix2.toc[i2];
   return{t:q[LANG]||q[l2]||q.it,src:wTitle(w2)+(e?' — '+lClean(e.t):''),i:i2,w:q.w}}catch(x){return null}}
-function dayThoughtBase(){
+function dayThoughtBase(dd){
   const w=W('fili');if(!w)return Promise.resolve(null);
   const l=effLang(w,LANG);
   return Promise.all([index(w,l),citazioni()]).then(([ix,C])=>{
     if(!C||!C.items||!C.items.length)return null;
-    const d=new Date();const seed=d.getFullYear()*400+d.getMonth()*32+d.getDate();
+    const d=dd||new Date();const seed=d.getFullYear()*400+d.getMonth()*32+d.getDate();
     const sea=C.items.filter(e=>e.d&&inWin(e.d,d)),gen=C.items.filter(e=>!e.d);
     const fz=sea.filter(e=>e.f),one=fz.filter(e=>e.d[0]===e.d[1]);
     if(fz.length){const P=one.length?one:fz,doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),q=P[doy%P.length];
@@ -699,7 +699,7 @@ async function openToday(off){
   const mo=day.getMonth()+1,d=day.getDate(),my=DAYOFF;
   let h=`<div class="daynav"><button onclick="openToday(${DAYOFF-1})" aria-label="‹">‹</button><div class="dn">${esc(dlabel(mo,d))}</div><button onclick="openToday(${DAYOFF+1})" aria-label="›">›</button></div>`;
   h+=`<h4>${esc(T().onLife)}</h4><div id="onlife"><span class="spin"></span></div>`;
-  if(DAYOFF===0){const t=await (TODAY||(TODAY=dayThought()));if(my!==DAYOFF)return;
+  {const t=await (DAYOFF===0?(TODAY||(TODAY=dayThought())):dayThought(day));if(my!==DAYOFF)return;
     if(t)h+=`<h4 style="margin-top:20px">${esc(T().thought)}</h4><div class="txt"><blockquote style="margin:.4em 0">«${esc(t.t)}»</blockquote><p class="nota">${esc(t.src)}</p></div><div style="text-align:center;margin-top:6px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${t.i!=null?`<button class="btn sec" onclick="goRead('${t.w||'fili'}',${t.i}${t.h?','+esc(JSON.stringify(t.h)):''})">${esc(T().readSrc)}</button>`:''}<button class="btn" onclick="_Q=null;openShareQuote()">↗ ${esc(T().share)}</button></div>`;
     h+=`<div style="text-align:center;margin-top:14px">${prayLink(1)}</div>`}
   h+=`<div id="ontext"></div>`;h+=`<h4 style="margin-top:20px">${esc(T().onDay)}</h4><div id="onday"><span class="spin"></span></div>`;
