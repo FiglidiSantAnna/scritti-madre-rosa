@@ -730,7 +730,9 @@ async function openToday(off,tab){
     ix.toc.forEach((e,i)=>{if(e.x||usedLetterIdx.has(i))return;const f=lInfo(e);if(f.d===d&&f.mo===mo)hits.push([f,e,i])});
     hits.sort((a,b)=>(a[0].y||'9999').localeCompare(b[0].y||'9999'));
     if(!box())return;
-    box().innerHTML=hits.length?`<ul class="bm">${hits.map(([f,e,i])=>`<li><button class="go" onclick="goRead('lettere',${i})"><div style="font-size:16px"><b style="color:var(--gold);font-family:var(--sans);font-size:13px">${esc(f.y||'—')}</b> · ${esc(f.to)}</div><div class="muted">${esc(lClean(e.s))}</div></button></li>`).join('')}</ul>`:`<div class="muted">${esc(T().noDay)}</div>`;
+    let lx=null;if(LANG!=='it'&&w.langs[LANG]&&hits.length){try{lx=await index(w,LANG);if(my!==DAYOFF)return;if(lx.toc.length!==ix.toc.length)lx=null}catch(_){lx=null}}
+    const tr=(e,i,f)=>{const q=lx&&lx.toc[i];return q?[q.t.replace(/^\d+\.\s*/,''),lClean(q.s)]:[f.to,lClean(e.s)]};
+    box().innerHTML=hits.length?`<ul class="bm">${hits.map(([f,e,i])=>{const [tt,ss]=tr(e,i,f);return `<li><button class="go" onclick="goRead('lettere',${i})"><div style="font-size:16px"><b style="color:var(--gold);font-family:var(--sans);font-size:13px">${esc(f.y||'—')}</b> · ${esc(tt)}</div><div class="muted">${esc(ss)}</div></button></li>`}).join('')}</ul>`:`<div class="muted">${esc(T().noDay)}</div>`;
   }catch(x){if(box())box().innerHTML=`<div class="muted">${esc(T().err)}</div>`}
 }
 /* cronologia + voci di «Oggi» (fondazioni, causa, brani delle Memorie con data) per la Linea del tempo */
