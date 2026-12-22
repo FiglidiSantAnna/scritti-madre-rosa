@@ -15,8 +15,8 @@
 :root{
   --bg:#f7f1e6; --paper:#fffaf1; --ink:#2b2420; --muted:#7a6a5d; --line:#e4d7c3;
   --wine:#6d1a2a; --wine2:#8b2a3c; --gold:#b08a3e; --gold2:#d9bf7f; --hl:#f6e3a6;
-  --fs:19px; --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
-  --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --fs:19px; --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman","Noto Serif Ethiopic","Abyssinica SIL","Kefa","Nyala",serif;
+  --sans: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans Ethiopic","Abyssinica SIL","Kefa","Nyala",sans-serif;
 }
 body.sepia{--bg:#efe4cf;--paper:#f6ecd8;--ink:#3b2f22;--line:#d9c8a8}
 body.dark{--bg:#17130f;--paper:#201b16;--ink:#e9dfd0;--muted:#a8998a;--line:#3a3129;--wine:#c56a7a;--wine2:#d98393;--gold:#cfae6a;--hl:#5a4a1f}
@@ -368,7 +368,7 @@ const UI = {
    errCats:['Spelling','Repetition','Numbering','Should be a subtitle','Wrong subtitle','Other'],errNotePh:'Optional explanation…',errType:'What kind of error?',confirm:'Confirm',
    listen:'Listen',stopListen:'Stop',print:'Print'}
 };
-const LANGS=['it','pt','es','en'];
+const LANGS=['it','pt','es','en','ti'];
 const CAT_ICON={scritti:'✠',antologie:'❧',vita:'❦',figure:'✧',famiglia:'✿',adoratrici:'☩',speranza:'✦'};
 const CATS=['scritti','antologie','vita','figure','famiglia','adoratrici','speranza'];
 function wDesc(w){return w.d?(w.d[LANG]||w.d.it||''):''}
@@ -378,9 +378,11 @@ const NATIVE={travagli:{pt:1},memorie:{es:1,en:1},biografia:{pt:1,es:1,en:1},gra
 /* ------------------------------------------------------------------ stato */
 const store={get(k,d){try{const v=localStorage.getItem('mr.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
   set(k,v){try{localStorage.setItem('mr.'+k,JSON.stringify(v))}catch(e){}}};
-let LANG=store.get('lang',null)||((navigator.language||'it').slice(0,2));
-if(!LANGS.includes(LANG))LANG='it';
-try{const _ql=new URLSearchParams(location.search).get('l');if(_ql&&LANGS.includes(_ql)){LANG=_ql;store.set('lang',_ql)}if(location.search)history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+let SEL=store.get('lang',null)||((navigator.language||'it').slice(0,2));
+if(!LANGS.includes(SEL))SEL='it';
+/* Tigrino (ti): l'interfaccia resta in inglese finché non sarà tradotta; i testi delle opere si leggono in tigrino dove esistono (TLANG) */
+let LANG=SEL==='ti'?'en':SEL,TLANG=SEL;
+try{const _ql=new URLSearchParams(location.search).get('l');if(_ql&&LANGS.includes(_ql)){SEL=_ql;LANG=SEL==='ti'?'en':SEL;TLANG=SEL;store.set('lang',_ql)}if(location.search)history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
 let CAT=null; const CACHE={};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -391,7 +393,7 @@ function applyPrefs(){
   document.body.className=th==='light'?'':th;
   document.documentElement.style.setProperty('--lh',store.get('lh',1.62));
   document.documentElement.style.setProperty('--rfont',store.get('font','serif')==='sans'?'var(--sans)':'var(--serif)');
-  document.documentElement.lang=LANG;
+  document.documentElement.lang=TLANG;
 }
 applyPrefs();
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(store.get('theme','light')==='auto')applyPrefs()})}catch(e){}
@@ -404,7 +406,7 @@ async function getJSON(u){
   const j=await r.json();CACHE[u]=j;return j;
 }
 const W=id=>CAT.find(w=>w.id===id);
-function effLang(w,l){return w.langs[l]?l:(w.langs.it?'it':Object.keys(w.langs)[0])}
+function effLang(w,l){if(l===LANG)l=TLANG;if(w.langs[l])return l;if(l==='ti'&&w.langs.en)return 'en';return w.langs.it?'it':Object.keys(w.langs)[0]}
 const ONLY_EN={it:'Quest’opera è disponibile per ora solo in inglese.',pt:'Esta obra está disponível, por enquanto, apenas em inglês.',es:'Esta obra está disponible por ahora solo en inglés.',en:''};
 function fbMsg(l){return l==='it'?T().fallback:(ONLY_EN[LANG]||T().fallback)}
 function wTitle(w){return w.t[LANG]||w.t.it}
@@ -441,9 +443,9 @@ function renderBar(title,canBack){
   $('#title').textContent=canBack?title:'';
   $('#back').style.visibility=canBack?'visible':'hidden';
   $('#bhome').style.visibility=canBack?'visible':'hidden';
-  $('#langs').innerHTML=LANGS.map(l=>`<button class="${l===LANG?'on':''}" data-l="${l}">${l.toUpperCase()}</button>`).join('');
+  $('#langs').innerHTML=LANGS.map(l=>`<button class="${l===SEL?'on':''}" data-l="${l}">${l==='ti'?'ትግ':l.toUpperCase()}</button>`).join('');
 }
-$('#langs').onclick=e=>{const l=e.target.dataset.l;if(!l||l===LANG)return;LANG=l;store.set('lang',l);applyPrefs();route()};
+$('#langs').onclick=e=>{const l=e.target.dataset.l;if(!l||l===SEL)return;SEL=l;LANG=l==='ti'?'en':l;TLANG=l;store.set('lang',l);applyPrefs();route()};
 $('#back').onclick=()=>{if(_QZ&&location.hash==='#quiz'){quizView();return}const m=location.hash.match(/^#r-([a-z]+)-/);if(m&&RETSTACK.length){const e=RETSTACK.pop();RESTORE_Y=e.y;RET_TODAY=e.today;location.hash=e.h;return}if(m){location.hash='#w-'+m[1];return}if(history.length>1)history.back();else location.hash=''};
 $('#bhome').onclick=()=>{location.hash=''};
 $('#bsearch').onclick=()=>{const m=location.hash.match(/^#(?:w|r)-([a-z]+)/);location.hash='#s'+(m?'-'+m[1]:'')};
@@ -556,7 +558,7 @@ const ICO={lib:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4
   path:'<path d="M5 21c0-6 6-6 6-11 0-3-2-5-4-5M19 3c0 6-6 6-6 11 0 3 2 5 4 5"/><circle cx="7" cy="5" r="1.5"/><circle cx="17" cy="19" r="1.5"/>'};
 let TODAY=null;
 function workRow(w,c){
-  const has=!!w.langs[LANG];let badge='';
+  const has=!!w.langs[TLANG];let badge='';
   if(LANG!=='it')badge=has?`<span class="badge ok">${esc(T().transl)}</span>`:`<span class="badge">${esc(T().onlyIt)}</span>`;
   if(!has&&!w.langs.it)badge=`<span class="badge">English</span>`;
   const extra=w.letters?` · ${w.letters.toLocaleString(LANG)} ${esc(T().letters)}`:'';
@@ -873,7 +875,7 @@ function searchView(id){
   renderBar(T().search,true);
   const scope=store.get('scope','work');SLANG=SLANG||LANG;
   let h=`<div class="sbox"><input id="q" type="search" placeholder="${esc(T().searchPh)}" value="${esc(store.get('lastq',''))}" enterkeyhint="search"><button class="btn" id="go">${esc(T().search)}</button></div>`;
-  h+=`<div class="chips" id="slang" style="margin:2px 6px 6px">${LANGS.map(l=>`<button class="chip ${l===SLANG?'fill':''}" data-l="${l}">${l.toUpperCase()}</button>`).join('')}</div>`;
+  h+=`<div class="chips" id="slang" style="margin:2px 6px 6px">${LANGS.filter(l=>l!=='ti'||CAT.some(w=>w.langs.ti)).map(l=>`<button class="chip ${l===SLANG?'fill':''}" data-l="${l}">${l.toUpperCase()}</button>`).join('')}</div>`;
   if(w)h+=`<div class="scope"><label><input type="radio" name="sc" value="work" ${scope==='work'?'checked':''}> ${esc(T().inWork)}: <i>${esc(wTitle(w))}</i></label></div><div class="scope"><label><input type="radio" name="sc" value="all" ${scope!=='work'?'checked':''}> ${esc(T().inAll)}</label></div>`;
   const rec=store.get('recq',[]);
   if(rec.length)h+=`<div class="chips" id="recq" style="margin:2px 6px">${rec.map(r=>`<button class="chip" data-q="${esc(r)}">${esc(r)}</button>`).join('')}</div>`;
