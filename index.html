@@ -104,7 +104,7 @@ details.shelf .work{background:transparent;border:0;border-top:1px solid var(--l
 .lev:first-of-type{border-top:0}
 .lev .y{flex:none;font-family:var(--sans);font-weight:700;font-size:14px;color:var(--gold);min-width:40px}
 .lev .x{font-size:16.5px;line-height:1.45}
-.lev .src{display:block;font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:2px}.tdtabs{display:flex;gap:8px;justify-content:center;margin:2px 0 14px;flex-wrap:wrap}.tdtabs .chip{font-size:14px;padding:8px 16px}.life .lbl+.d+.lev{border-top:0}.life .lbl.f{margin-top:12px}
+.lev .src{display:block;font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:2px}.tdtabs{display:flex;gap:8px;justify-content:center;margin:2px 0 14px;flex-wrap:wrap}.tdtabs .chip{font-size:14px;padding:8px 16px}.tdbox{margin-top:22px;padding:12px 14px 6px;border:1px solid var(--line);border-left:4px solid var(--gold2);border-radius:12px;background:var(--bg)}.tdbox h4{margin-top:0}.life .lbl+.d+.lev{border-top:0}.life .lbl.f{margin-top:12px}
 .lev .ag{display:block;font-family:var(--sans);font-size:11.5px;color:var(--muted);margin-top:1px}
 .daynav{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}
 .daynav button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);font-size:20px;color:var(--wine)}
@@ -529,6 +529,7 @@ function openLettersYear(y){store.set('lmode','year');OPEN_G=String(y);location.
 /* ---- Cronologia della vita (dalle Memorie) */
 const CRONO={};
 function crono(){const it=()=>getJSON('data/cronologia.json').catch(()=>({}));return CRONO[LANG]||(CRONO[LANG]=LANG==='it'?it():getJSON('data/cronologia.'+LANG+'.json').catch(it))}
+/* data/oggi_extra.<lingua>.json: voce 't' = [anno|0, titolo, 0, rimando, 't', brano, TIPO]; TIPO (7ª posizione) assente = testo scritto o detto da Madre Rosa (riquadro «Dai testi di Madre Rosa»); 'test' = testimonianza su di lei (Summarium della Positio) e 'bio' = brano di una biografia (riquadro a parte «Testimonianze su Madre Rosa»). Le altre voci (non 't') hanno in 7ª posizione la fonte ('fond', …). */
 const OXTRA={};
 function oggiExtra(){return OXTRA[LANG]||(OXTRA[LANG]=getJSON('data/oggi_extra.'+LANG+'.json').catch(()=>({})))}
 /* «Oggi nella Famiglia Carismatica»: fatti di Tornatore, Clausi, Granito, Orsi, rami della Famiglia, causa (data/oggi_famiglia.<lingua>.json; voce = [anno,testo,0,rimando|null,'F','',fonte]) */
@@ -715,7 +716,7 @@ async function openToday(off,tab){
   {const t=await (DAYOFF===0?(TODAY||(TODAY=dayThought())):dayThought(day));if(my!==DAYOFF)return;
     if(t)h+=`<h4 style="margin-top:20px">${esc(T().thought)}</h4><div class="txt"><blockquote style="margin:.4em 0">«${esc(t.t)}»</blockquote><p class="nota">${esc(t.src)}</p></div><div style="text-align:center;margin-top:6px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${t.i!=null?`<button class="btn sec" onclick="goRead('${t.w||'fili'}',${t.i}${t.h?','+esc(JSON.stringify(t.h)):''})">${esc(T().readSrc)}</button>`:''}<button class="btn" onclick="_Q=null;openShareQuote()">↗ ${esc(T().share)}</button></div>`;
     h+=`<div style="text-align:center;margin-top:14px">${prayLink(1)}</div>`}
-  h+=`<div id="ontext"></div>`;h+=`<h4 style="margin-top:20px">${esc(T().onDay)}</h4><div id="onday"><span class="spin"></span></div>`;
+  h+=`<div id="ontext"></div>`;h+=`<h4 style="margin-top:20px">${esc(T().onDay)}</h4><div id="onday"><span class="spin"></span></div><div id="ontest"></div>`;
   h+=`</div><div id="tdP"${TDTAB==='p'?'':' style="display:none"'}><h4>${esc(T().onFig)}</h4><p class="muted" style="font-size:13.5px;margin:2px 0 8px">${esc(T().figIntro)}</p><div id="onfig"><span class="spin"></span></div></div><div id="tdF"${TDTAB==='f'?'':' style="display:none"'}><h4>${esc(T().onFam)}</h4><p class="muted" style="font-size:13.5px;margin:2px 0 8px">${esc(T().famIntro)}</p><div id="onfam"><span class="spin"></span></div></div>`;
   openSheet(h);$('#sheet').scrollTop=0;
   const [list,fl]=await Promise.all([dayList(dkey(mo,d)),dayListFam(dkey(mo,d))]);if(my!==DAYOFF)return;
@@ -724,8 +725,16 @@ async function openToday(off,tab){
    const b=document.getElementById('onfam');if(b)b.innerHTML=fv.length?levHtml(fv,now.getFullYear())+nt:`<div class="muted">${esc(T().noFam)}</div>`;
    const tp=document.getElementById('tdPb');if(tp&&fg.length)tp.textContent=T().tabP+' ('+fg.length+')';const tf=document.getElementById('tdFb');if(tf&&fv.length)tf.textContent=T().tabF+' ('+fv.length+')'}
   const tx=await dayTexts(dkey(mo,d),day.getFullYear());const tb=document.getElementById('ontext');
-  if(tb&&tx.length){const TL={it:'Dai testi di Madre Rosa in questo giorno',pt:'Dos textos de Madre Rosa neste dia',es:'De los textos de Madre Rosa en este día',en:'From Mother Rosa’s texts on this day'}[LANG]||'';const WN={it:'Memorie',pt:'Memórias',es:'Memorias',en:'Memoirs'}[LANG];
-    tb.innerHTML=`<h4 style="margin-top:20px">${esc(TL)}</h4><ul class="bm">${tx.map(e=>`<li><button class="go" onclick="goRead('${e[3].w}',${e[3].i}${e[3].h?','+esc(JSON.stringify(e[3].h)):''})"><div style="font-size:16px"><b style="color:var(--gold);font-family:var(--sans);font-size:13px">${e[0]||'—'}</b> · ${e[3].w==='memorie'?esc(WN)+' — ':''}${esc(e[1])}</div><div class="muted">${esc(e[5]||'')}</div></button></li>`).join('')}</ul>`}
+  /* voci 't' di oggi_extra: e[6]==='test' = testimonianza su Madre Rosa (Summarium della Positio), e[6]==='bio' = brano di una biografia; senza e[6] = testo scritto o detto da Madre Rosa. Due riquadri distinti. */
+  {const own=tx.filter(e=>e[6]!=='test'&&e[6]!=='bio'),oth=tx.filter(e=>e[6]==='test'||e[6]==='bio');
+    const TL={it:'Dai testi di Madre Rosa in questo giorno',pt:'Dos textos de Madre Rosa neste dia',es:'De los textos de Madre Rosa en este día',en:'From Mother Rosa’s texts on this day'}[LANG]||'';
+    const TT=oth.some(e=>e[6]==='test')?({it:'Testimonianze su Madre Rosa',pt:'Testemunhos sobre Madre Rosa',es:'Testimonios sobre Madre Rosa',en:'Testimonies about Mother Rosa'}[LANG]||''):({it:'Dalle biografie di Madre Rosa',pt:'Das biografias de Madre Rosa',es:'De las biografías de Madre Rosa',en:'From the biographies of Mother Rosa'}[LANG]||'');
+    const TS={it:'Dalle deposizioni dei testimoni nei processi di beatificazione (Positio, Summarium).',pt:'Dos depoimentos das testemunhas nos processos de beatificação (Positio, Summarium).',es:'De las declaraciones de los testigos en los procesos de beatificación (Positio, Summarium).',en:'From the witnesses’ depositions in the beatification processes (Positio, Summarium).'}[LANG]||'';
+    const WN={it:'Memorie',pt:'Memórias',es:'Memorias',en:'Memoirs'}[LANG];
+    const li=e=>`<li><button class="go" onclick="goRead('${e[3].w}',${e[3].i}${e[3].h?','+esc(JSON.stringify(e[3].h)):''})"><div style="font-size:16px">${e[0]||!e[6]?`<b style="color:var(--gold);font-family:var(--sans);font-size:13px">${e[0]||'—'}</b> · `:''}${e[3].w==='memorie'?esc(WN)+' — ':''}${esc(e[1])}</div><div class="muted">${esc(e[5]||'')}</div></button></li>`;
+    if(tb&&own.length)tb.innerHTML=`<h4 style="margin-top:20px">${esc(TL)}</h4><ul class="bm">${own.map(li).join('')}</ul>`;
+    const ts=document.getElementById('ontest');
+    if(ts&&oth.length)ts.innerHTML=`<div class="tdbox"><h4>${esc(TT)}</h4>${oth.some(e=>e[6]==='test')?`<p class="muted" style="font-size:12.5px;margin:2px 0 4px">${esc(TS)}</p>`:''}<ul class="bm">${oth.map(li).join('')}</ul></div>`}
   const lb=document.getElementById('onlife');
   if(lb)lb.innerHTML=list.length?levHtml(list,now.getFullYear())+`<p class="muted" style="font-size:12px;margin-top:8px">${esc(T().cronoSrc)}</p>`:`<div class="muted">${esc(T().noLife)}</div>`;
   const usedLetterIdx=new Set(list.filter(it=>it[3]&&it[3].w==='lettere').map(it=>it[3].i));
