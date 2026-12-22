@@ -289,6 +289,66 @@ mark{background:var(--hl);color:inherit;border-radius:2px}mark.uh{background:#f3
   .print-header{display:block!important}
 }
 .print-header{display:none;font-family:var(--sans);font-size:11pt;color:#555;margin-bottom:8pt;border-bottom:1px solid #ccc;padding-bottom:4pt}
+
+/* «Oggi nella Famiglia Carismatica»: intestazione, tre schede, riquadri */
+.sheet.tdsheet{max-height:90vh;padding-left:16px;padding-right:16px;background:var(--bg)}
+.tdhead{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.tdhc{flex:1;text-align:center;min-width:0}
+.tdwd{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tdd{font-size:27px;line-height:1.15;color:var(--wine);margin:1px 0 3px}
+.tdlit{font-family:var(--sans);font-size:12.5px;color:var(--muted);line-height:1.3}.tdlit b{color:var(--ink);font-weight:600}
+.tddot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0;border:1px solid rgba(0,0,0,.15)}
+.tddot.p{background:#6b3f8f}.tddot.b{background:#f4e9c8;border-color:var(--gold)}.tddot.v{background:#4d8a57}.tddot.r{background:#b3312f}
+.tdar{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:21px;color:var(--wine)}
+.tdback{text-align:center;margin:-2px 0 22px}.tdback button{font-family:var(--sans);font-size:12.5px;color:var(--wine);padding:4px 12px;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+/* tre schede su una riga, con contatore */
+.tdseg{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:3px;margin:0 0 14px;position:sticky;top:-16px;z-index:2;box-shadow:0 -18px 0 2px var(--bg),0 8px 10px -8px rgba(60,30,10,.25)}
+.tdseg button{flex:1;min-width:0;font-family:var(--sans);font-size:13.5px;font-weight:600;color:var(--wine);padding:9px 4px;border-radius:11px;white-space:nowrap}
+.tdseg button span{display:inline-block;min-width:18px;margin-left:6px;padding:1px 5px;border-radius:9px;background:var(--line);color:var(--muted);font-size:11px;font-weight:700}
+.tdseg button.on{background:var(--wine);color:#fff}.tdseg button.on span{background:rgba(255,255,255,.22);color:#fff}
+.tdseg button.z:not(.on){color:var(--muted);font-weight:500}
+/* pensiero del giorno */
+.tdth{background:var(--wine);color:#fff;border-radius:16px;padding:16px 18px 12px;margin:0 0 14px;box-shadow:0 2px 10px rgba(80,20,30,.18)}
+.tdth .lb{font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
+.tdth blockquote{margin:8px 0 8px;font-size:19px;line-height:1.5;font-style:italic}
+.tdth .sr{font-family:var(--sans);font-size:12px;color:#e8d9b8}
+.tdth .ac{display:flex;gap:18px;margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.18)}.tdth .tdlk{color:var(--gold2)}
+/* riquadri */
+.tds{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:4px 14px 6px;margin:0 0 12px}
+.tds h5{display:flex;align-items:center;gap:9px;margin:0;padding:10px 0 9px;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--wine)}
+.tds .ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--wine);color:var(--gold2)}
+.tds .tt{flex:1;min-width:0;line-height:1.25}
+.tds .n{flex:none;min-width:22px;text-align:center;padding:2px 6px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--muted);font-size:11.5px;letter-spacing:0}
+.tds.k-test,.tds.k-bio{border-left:4px solid var(--gold2)}.tds.k-test .ic,.tds.k-bio .ic{background:var(--gold2);color:var(--wine)}
+.tds.k-texts .ic,.tds.k-lett .ic{background:var(--gold);color:#fff}
+.tds.k-fig .ic,.tds.k-fam .ic{background:transparent;border:1.5px solid var(--wine);color:var(--wine)}
+.tdlist{border-top:1px solid var(--line)}
+/* fatti */
+.tde{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.tde:first-child{border-top:0}
+.tdy{flex:none;width:44px;font-family:var(--sans);font-weight:700;font-size:14px;color:var(--gold);padding-top:3px}
+.tdx{flex:1;min-width:0}.tdt{font-size:16.5px;line-height:1.45}
+.tdm{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:4px;font-family:var(--sans);font-size:11.5px;color:var(--muted);line-height:1.35}
+.tdlk{flex:none;font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--wine);padding:2px 0;white-space:nowrap}
+.tdlist:not(.all) .tdhid{display:none}
+.tdallb{display:block;width:100%;padding:11px 0 9px;border-top:1px solid var(--line);font-family:var(--sans);font-size:13px;font-weight:600;color:var(--wine);text-align:center}
+/* ripiegabile */
+.tdcl:not(.open) .tdclx{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.tdmore{font-family:var(--sans);font-size:12px;font-weight:600;color:var(--gold);padding:3px 0 0}
+/* brani */
+.tdc{padding:11px 0;border-top:1px solid var(--line)}.tdc:first-child{border-top:0}
+.tdct{font-size:16.5px;line-height:1.35;color:var(--ink)}.tdct b{font-family:var(--sans);font-size:13px;color:var(--gold);margin-right:8px}
+.tdcx{font-size:15px;line-height:1.5;color:var(--muted);margin-top:4px;font-style:italic}
+.tdc.q .tdcx{border-left:2px solid var(--gold2);padding-left:10px;color:var(--ink);opacity:.85}
+/* lettere */
+.tdl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 0;border-top:1px solid var(--line)}.tdl:first-child{border-top:0}
+.tdl b{flex:none;width:44px;font-family:var(--sans);font-size:14px;color:var(--gold)}.tdl>span{flex:1;min-width:0}
+.tdl .a{display:block;font-size:16px;line-height:1.3}.tdl .b{display:block;font-family:var(--sans);font-size:12px;color:var(--muted);margin-top:2px}.tdl i{font-style:normal;color:var(--gold);font-size:18px}
+/* vuoto */
+.tdempty{text-align:center;padding:26px 10px 20px;background:var(--paper);border:1px dashed var(--line);border-radius:16px;margin:0 0 12px}
+.tdempty .o{color:var(--gold);letter-spacing:.4em;font-size:14px}.tdempty p{font-style:italic;color:var(--muted);font-size:16px;margin:10px 0 14px}.tdempty .chip{font-size:12.5px;padding:6px 10px;margin:2px}
+.tdpray{text-align:center;margin:16px 0 6px}
+/* tema scuro: il vino resta scuro nei fondi pieni */
+body.dark .tdth{background:#4a1420;box-shadow:none}body.dark .tdseg button.on{background:#6d1a2a}body.dark .tds .ic{background:#6d1a2a;color:var(--gold2)}body.dark .tds.k-fig .ic,body.dark .tds.k-fam .ic{background:transparent;border-color:var(--wine);color:var(--wine)}body.dark .tds.k-texts .ic,body.dark .tds.k-lett .ic{background:#7a6230}
 </style>
 <script data-goatcounter="https://preghierefsa.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -704,50 +764,87 @@ let RETSTACK=[],RESTORE_Y=null;
 function pushRet(){const h=location.hash;const home=(h===''||h==='#');RETSTACK.push({h:home?'':h,y:home?0:scrollY,today:home?DAYOFF:null});if(RETSTACK.length>25)RETSTACK.shift()}
 function jumpTo(h){pushRet();closeSheet();location.hash=h}
 function goRead(w,i,h){if(h)PENDING_HL=h;jumpTo('#r-'+w+'-'+i)}
+/* ===== «Oggi nella Famiglia Carismatica»: intestazione del giorno, tre schede, riquadri ===== */
 let TDTAB='r';
-function tdTab(t){TDTAB=t;[['r','tdR'],['p','tdP'],['f','tdF']].forEach(([k,id])=>{const el=document.getElementById(id);if(el)el.style.display=t===k?'':'none'});document.querySelectorAll('.tdtabs .chip').forEach(b=>b.classList.toggle('fill',b.dataset.t===t));const sh=$('#sheet');if(sh)sh.scrollTop=0}
+const TDL={
+ it:{todayW:'oggi',back:'Torna a oggi',tR:'Madre Rosa',tP:'Figure',tF:'Famiglia',thought:'Pensiero del giorno',life:'Nella vita di Madre Rosa',texts:'Dai suoi scritti',lett:'Lettere scritte in questo giorno',test:'Testimonianze su Madre Rosa',bio:'Dalle biografie',fig:'Figure della Famiglia',fam:'Famiglia di Sant’Anna',more:'Leggi tutto',less:'Riduci',all:'Mostra tutti i {n} fatti',fewer:'Mostra meno',read:'Leggi nel testo',empty:'Nessuna memoria registrata per questo giorno.',emptyP:'Nessuna memoria delle figure della Famiglia in questo giorno.',emptyF:'Nessun evento della Famiglia di Sant’Anna in questo giorno.',prev:'Giorno precedente',next:'Giorno successivo',mem:'Memorie',
+  seas:{adv:'Tempo di Avvento',nat:'Tempo di Natale',qua:'Tempo di Quaresima',tri:'Triduo pasquale',pas:'Tempo di Pasqua',ord:'Tempo ordinario'}},
+ pt:{todayW:'hoje',back:'Voltar a hoje',tR:'Madre Rosa',tP:'Figuras',tF:'Família',thought:'Pensamento do dia',life:'Na vida de Madre Rosa',texts:'Dos seus escritos',lett:'Cartas escritas neste dia',test:'Testemunhos sobre Madre Rosa',bio:'Das biografias',fig:'Figuras da Família',fam:'Família de Sant’Ana',more:'Ler tudo',less:'Reduzir',all:'Mostrar todos os {n} fatos',fewer:'Mostrar menos',read:'Ler no texto',empty:'Nenhuma memória registrada para este dia.',emptyP:'Nenhuma memória das figuras da Família neste dia.',emptyF:'Nenhum evento da Família de Sant’Ana neste dia.',prev:'Dia anterior',next:'Dia seguinte',mem:'Memórias',
+  seas:{adv:'Tempo do Advento',nat:'Tempo do Natal',qua:'Tempo da Quaresma',tri:'Tríduo pascal',pas:'Tempo pascal',ord:'Tempo comum'}},
+ es:{todayW:'hoy',back:'Volver a hoy',tR:'Madre Rosa',tP:'Figuras',tF:'Familia',thought:'Pensamiento del día',life:'En la vida de Madre Rosa',texts:'De sus escritos',lett:'Cartas escritas en este día',test:'Testimonios sobre Madre Rosa',bio:'De las biografías',fig:'Figuras de la Familia',fam:'Familia de Santa Ana',more:'Leer todo',less:'Reducir',all:'Mostrar los {n} hechos',fewer:'Mostrar menos',read:'Leer en el texto',empty:'Ninguna memoria registrada para este día.',emptyP:'Ninguna memoria de las figuras de la Familia en este día.',emptyF:'Ningún evento de la Familia de Santa Ana en este día.',prev:'Día anterior',next:'Día siguiente',mem:'Memorias',
+  seas:{adv:'Tiempo de Adviento',nat:'Tiempo de Navidad',qua:'Tiempo de Cuaresma',tri:'Triduo pascual',pas:'Tiempo pascual',ord:'Tiempo ordinario'}},
+ en:{todayW:'today',back:'Back to today',tR:'Mother Rosa',tP:'Figures',tF:'Family',thought:'Thought of the day',life:'In the life of Mother Rosa',texts:'From her writings',lett:'Letters written on this day',test:'Testimonies about Mother Rosa',bio:'From the biographies',fig:'Figures of the Family',fam:'Family of Saint Anne',more:'Read more',less:'Show less',all:'Show all {n} events',fewer:'Show fewer',read:'Read in the text',empty:'No memory recorded for this day.',emptyP:'No memory of the figures of the Family on this day.',emptyF:'No event of the Family of Saint Anne on this day.',prev:'Previous day',next:'Next day',mem:'Memoirs',
+  seas:{adv:'Advent',nat:'Christmas Time',qua:'Lent',tri:'Paschal Triduum',pas:'Easter Time',ord:'Ordinary Time'}}};
+/* Riga liturgica. Stesse regole di calendario dell'app Preghiere FSA (Pasqua, Avvento, Epifania, Battesimo, Annunciazione, Immacolata).
+   Solo feste certe per tutti i nostri Paesi: quelle che un Paese sposta alla domenica non sono indicate (Corpus Domini, Santi Pietro e Paolo;
+   Assunzione e Tutti i Santi in portoghese solo se cadono di domenica, perché in Brasile passano alla domenica). Voce = [it,pt,es,en,colore]; colore: b bianco, p viola, r rosso, '' = quello del tempo. */
+const TDMOB={'-46':['Mercoledì delle Ceneri','Quarta-feira de Cinzas','Miércoles de Ceniza','Ash Wednesday','p'],'-7':['Domenica delle Palme','Domingo de Ramos','Domingo de Ramos','Palm Sunday','r'],'-3':['Giovedì santo','Quinta-feira Santa','Jueves Santo','Holy Thursday','b'],'-2':['Venerdì santo','Sexta-feira Santa','Viernes Santo','Good Friday','r'],'-1':['Sabato santo','Sábado Santo','Sábado Santo','Holy Saturday','p'],'0':['Pasqua di Risurrezione','Páscoa da Ressurreição','Pascua de Resurrección','Easter Sunday','b'],'42':['Ascensione del Signore','Ascensão do Senhor','Ascensión del Señor','The Ascension of the Lord','b'],'49':['Pentecoste','Pentecostes','Pentecostés','Pentecost','r'],'56':['Santissima Trinità','Santíssima Trindade','Santísima Trinidad','The Most Holy Trinity','b'],'68':['Sacro Cuore di Gesù','Sagrado Coração de Jesus','Sagrado Corazón de Jesús','The Most Sacred Heart of Jesus','b']};
+const TDFEST={'01-01':['Maria Santissima Madre di Dio','Santa Maria, Mãe de Deus','Santa María, Madre de Dios','Mary, the Holy Mother of God','b'],'02-02':['Presentazione del Signore','Apresentação do Senhor','Presentación del Señor','The Presentation of the Lord','b'],'05-06':['Beata Anna Rosa Gattorno','Bem-aventurada Ana Rosa Gattorno','Beata Ana Rosa Gattorno','Blessed Anna Rosa Gattorno','b'],'07-26':['Santi Gioacchino e Anna','São Joaquim e Sant’Ana','Santos Joaquín y Ana','Saints Joachim and Anne','b'],'08-06':['Trasfigurazione del Signore','Transfiguração do Senhor','Transfiguración del Señor','The Transfiguration of the Lord','b'],'08-15':['Assunzione di Maria','Assunção de Nossa Senhora','Asunción de María','The Assumption of Mary','b'],'11-01':['Tutti i Santi','Todos os Santos','Todos los Santos','All Saints','b'],'11-02':['Commemorazione dei fedeli defunti','Fiéis defuntos','Fieles difuntos','All Souls','p'],'12-24':['Vigilia di Natale','Véspera de Natal','Nochebuena','Christmas Eve',''],'12-25':['Natale del Signore','Natal do Senhor','Natividad del Señor','The Nativity of the Lord','b']};
+const TDFX={epi:['Epifania del Signore','Epifania do Senhor','Epifanía del Señor','The Epiphany of the Lord','b'],bat:['Battesimo del Signore','Batismo do Senhor','Bautismo del Señor','The Baptism of the Lord','b'],re:['Cristo Re','Cristo Rei','Cristo Rey','Christ the King','b'],fam:['Santa Famiglia','Sagrada Família','Sagrada Familia','The Holy Family','b'],ann:['Annunciazione del Signore','Anunciação do Senhor','Anunciación del Señor','The Annunciation of the Lord','b'],gius:['San Giuseppe','São José','San José','Saint Joseph','b'],imm:['Immacolata Concezione','Imaculada Conceição','Inmaculada Concepción','The Immaculate Conception','b']};
+/* Epifania: 6 gennaio (IT) o domenica fra il 2 e l'8 gennaio (PT/ES/EN); vale la scelta fatta nell'app Preghiere ('fsa-epifania'), stessa origine */
+function epiMode(){try{const s=localStorage.getItem('fsa-epifania');if(s==='dom'||s==='6')return s}catch(e){}return LANG==='it'?'6':'dom'}
+function litInfo(day){const y=day.getFullYear(),m=day.getMonth()+1,d=day.getDate(),li=Math.max(0,['it','pt','es','en'].indexOf(LANG));
+  const U=(Y,M,G)=>Math.round(Date.UTC(Y,M-1,G)/864e5),dow=n=>new Date(n*864e5).getUTCDay();
+  const D=U(y,m,d),w=dow(D),e=easterOf(y),E=U(y,e.getMonth()+1,e.getDate()),off=D-E,X=U(y,12,25),A=X-(dow(X)||7)-21;
+  const J6=U(y,1,6),J2=U(y,1,2);let EP=J6,B=J6+(7-dow(J6));if(epiMode()==='dom'){EP=J2+((7-dow(J2))%7);B=(EP-J2>=5)?EP+1:EP+7}
+  let s='ord',c='v';
+  if(D>=X||D<=B){s='nat';c='b'}else if(D>=A){s='adv';c='p'}else if(off>=-46&&off<-3){s='qua';c='p'}else if(off>=-3&&off<0){s='tri';c='p'}else if(off>=0&&off<=49){s='pas';c='b'}
+  const m25=U(y,3,25),f25=(m25>=E-7&&m25<=E+7)?E+8:(dow(m25)===0?m25+1:m25);
+  let f=TDMOB[String(off)]||null;
+  if(!f){if(D===EP)f=TDFX.epi;else if(D===B)f=TDFX.bat;else if(D===A-7)f=TDFX.re;
+    else if(D===f25)f=TDFX.ann;
+    else if(m===3&&d===19&&w!==0&&D<E-7)f=TDFX.gius;
+    else if(m===12&&((d===8&&w!==0)||(d===9&&w===1)))f=TDFX.imm;
+    else if(m===12&&((w===0&&d>=26)||(d===30&&dow(X)===0)))f=TDFX.fam;
+    else if(!(LANG==='pt'&&w!==0&&((m===8&&d===15)||(m===11&&d===1))))f=TDFEST[dkey(m,d)]||null}
+  if(f&&f[4])c=f[4];
+  return {s,c,f:f?f[li]:null}}
+const tdSvg=p=>`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const TDI={life:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',texts:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',lett:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',test:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',bio:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/>',fig:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',fam:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M12 20v-6"/>'};
+function tdMore(b){const x=b.closest('.tdcl'),on=x.classList.toggle('open'),L=TDL[LANG]||TDL.it;b.textContent=on?L.less:L.more}
+function tdAll(b,n){const x=b.closest('.tdlist'),on=x.classList.toggle('all'),L=TDL[LANG]||TDL.it;b.textContent=on?L.fewer:L.all.replace('{n}',n)}
+function tdClamp(txt,cls,max){const L=TDL[LANG]||TDL.it;return txt.length>(max||190)?`<div class="tdcl"><div class="tdclx ${cls||''}">${esc(txt)}</div><button class="tdmore" onclick="tdMore(this)">${esc(L.more)}</button></div>`:`<div class="${cls||''}">${esc(txt)}</div>`}
+const tdGo=r=>`goRead('${r.w}',${r.i}${r.h?','+esc(JSON.stringify(r.h)):''})`;
+/* fatti (cronologia, figure, famiglia): anno a sinistra, testo, riga discreta «N anni fa · fonte» (anni contati dall'anno del giorno mostrato), link al testo */
+function tdEvents(list,nowY,limit){const L=TDL[LANG]||TDL.it;limit=limit||99;
+  const rows=list.map((e,n)=>{const [y,t,f,r]=e,ag=y&&nowY-y>0?agoTxt(nowY-y)+' · ':'';return `<div class="tde${n>=limit?' tdhid':''}"><div class="tdy">${y||''}</div><div class="tdx">${tdClamp(t,'tdt',230)}<div class="tdm"><span>${esc(ag+srcLbl(e))}${f&&LANG!=='it'?' (IT)':''}</span>${r?`<button class="tdlk" onclick="${tdGo(r)}">${esc(L.read)} ›</button>`:''}</div></div></div>`}).join('');
+  return `<div class="tdlist">${rows}${list.length>limit?`<button class="tdallb" onclick="tdAll(this,${list.length})">${esc(L.all.replace('{n}',list.length))}</button>`:''}</div>`}
+/* brani: titolo, estratto ripiegato, link; per le testimonianze il nome del teste va nella riga discreta */
+function tdTexts(list,isTest){const L=TDL[LANG]||TDL.it;
+  return `<div class="tdlist">${list.map(e=>{let tt=e[1],who='';const m=/\s*\(([^()]*)\)\s*$/.exec(tt);if(isTest&&m){who=m[1];tt=tt.slice(0,m.index)}
+    const src=who?who.charAt(0).toUpperCase()+who.slice(1):(e[3].w==='memorie'?L.mem:srcLbl([0,0,0,e[3]]));
+    return `<div class="tdc${isTest?' q':''}"><div class="tdct">${e[0]?`<b>${e[0]}</b>`:''}${esc(tt)}</div>${e[5]?tdClamp(e[5],'tdcx',150):''}<div class="tdm"><span>${esc(src)}</span><button class="tdlk" onclick="${tdGo(e[3])}">${esc(L.read)} ›</button></div></div>`}).join('')}</div>`}
+function tdLettersHtml(ls){return `<div class="tdlist">${ls.map(x=>`<button class="tdl" onclick="goRead('lettere',${x.i})"><b>${esc(x.y)}</b><span><span class="a">${esc(x.t)}</span><span class="b">${esc(x.s)}</span></span><i>›</i></button>`).join('')}</div>`}
+async function tdLetters(mo,d,list){const w=W('lettere');if(!w||!w.langs.it)return [];
+  try{const used=new Set(list.filter(it=>it[3]&&it[3].w==='lettere').map(it=>it[3].i));const ix=await index(w,'it');const hits=[];
+    ix.toc.forEach((e,i)=>{if(e.x||used.has(i))return;const f=lInfo(e);if(f.d===d&&f.mo===mo)hits.push([f,e,i])});
+    hits.sort((a,b)=>(a[0].y||'9999').localeCompare(b[0].y||'9999'));
+    let lx=null;if(LANG!=='it'&&w.langs[LANG]&&hits.length){try{lx=await index(w,LANG);if(lx.toc.length!==ix.toc.length)lx=null}catch(_){lx=null}}
+    return hits.map(([f,e,i])=>{const q=lx&&lx.toc[i];return {y:f.y||'—',i,t:q?q.t.replace(/^\d+\.\s*/,''):f.to,s:lClean(q?q.s:e.s)}})}catch(x){return []}}
+function tdSec(key,title,n,body){return `<section class="tds k-${key}"><h5><span class="ic">${tdSvg(TDI[key])}</span><span class="tt">${esc(title)}</span><span class="n">${n}</span></h5>${body}</section>`}
+function tdEmpty(msg){const L=TDL[LANG]||TDL.it;return `<div class="tdempty"><div class="o">✦ ✦ ✦</div><p>${esc(msg)}</p><div><button class="chip" onclick="openToday(${DAYOFF-1})">‹ ${esc(L.prev)}</button> <button class="chip" onclick="openToday(${DAYOFF+1})">${esc(L.next)} ›</button></div></div>`}
+function tdTab(t){TDTAB=t;[['r','tdR'],['p','tdP'],['f','tdF']].forEach(([k,id])=>{const el=document.getElementById(id);if(el)el.style.display=t===k?'':'none'});document.querySelectorAll('.tdseg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));const sh=$('#sheet'),sg=document.querySelector('.tdseg');if(sh&&sg&&sh.scrollTop>sg.offsetTop)sh.scrollTop=sg.offsetTop-16}
 async function openToday(off,tab){
   if(tab)TDTAB=tab;DAYOFF=off||0;const now=new Date();const day=new Date(now.getFullYear(),now.getMonth(),now.getDate()+DAYOFF);
-  const mo=day.getMonth()+1,d=day.getDate(),my=DAYOFF;
-  let h=`<div class="daynav"><button onclick="openToday(${DAYOFF-1})" aria-label="‹">‹</button><div class="dn">${esc(dlabel(mo,d))}</div><button onclick="openToday(${DAYOFF+1})" aria-label="›">›</button></div>`;
-  h+=`<div class="tdtabs"><button class="chip${TDTAB==='r'?' fill':''}" data-t="r" onclick="tdTab('r')">${esc(T().tabR)}</button><button class="chip${TDTAB==='p'?' fill':''}" data-t="p" id="tdPb" onclick="tdTab('p')">${esc(T().tabP)}</button><button class="chip${TDTAB==='f'?' fill':''}" data-t="f" id="tdFb" onclick="tdTab('f')">${esc(T().tabF)}</button></div>`;
-  h+=`<div id="tdR"${TDTAB==='r'?'':' style="display:none"'}>`;
-  h+=`<h4>${esc(T().onLife)}</h4><div id="onlife"><span class="spin"></span></div>`;
-  {const t=await (DAYOFF===0?(TODAY||(TODAY=dayThought())):dayThought(day));if(my!==DAYOFF)return;
-    if(t)h+=`<h4 style="margin-top:20px">${esc(T().thought)}</h4><div class="txt"><blockquote style="margin:.4em 0">«${esc(t.t)}»</blockquote><p class="nota">${esc(t.src)}</p></div><div style="text-align:center;margin-top:6px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">${t.i!=null?`<button class="btn sec" onclick="goRead('${t.w||'fili'}',${t.i}${t.h?','+esc(JSON.stringify(t.h)):''})">${esc(T().readSrc)}</button>`:''}<button class="btn" onclick="_Q=null;openShareQuote()">↗ ${esc(T().share)}</button></div>`;
-    h+=`<div style="text-align:center;margin-top:14px">${prayLink(1)}</div>`}
-  h+=`<div id="ontext"></div>`;h+=`<h4 style="margin-top:20px">${esc(T().onDay)}</h4><div id="onday"><span class="spin"></span></div><div id="ontest"></div>`;
-  h+=`</div><div id="tdP"${TDTAB==='p'?'':' style="display:none"'}><h4>${esc(T().onFig)}</h4><p class="muted" style="font-size:13.5px;margin:2px 0 8px">${esc(T().figIntro)}</p><div id="onfig"><span class="spin"></span></div></div><div id="tdF"${TDTAB==='f'?'':' style="display:none"'}><h4>${esc(T().onFam)}</h4><p class="muted" style="font-size:13.5px;margin:2px 0 8px">${esc(T().famIntro)}</p><div id="onfam"><span class="spin"></span></div></div>`;
-  openSheet(h);$('#sheet').scrollTop=0;
-  const [list,fl]=await Promise.all([dayList(dkey(mo,d)),dayListFam(dkey(mo,d))]);if(my!==DAYOFF)return;
-  {const fg=fl.filter(e=>e[7]==='p'),fv=fl.filter(e=>e[7]!=='p');const nt=`<p class="muted" style="font-size:12px;margin-top:8px">${esc(T().cronoSrc)}</p>`;
-   const a=document.getElementById('onfig');if(a)a.innerHTML=fg.length?levHtml(fg,now.getFullYear())+nt:`<div class="muted">${esc(T().noFig)}</div>`;
-   const b=document.getElementById('onfam');if(b)b.innerHTML=fv.length?levHtml(fv,now.getFullYear())+nt:`<div class="muted">${esc(T().noFam)}</div>`;
-   const tp=document.getElementById('tdPb');if(tp&&fg.length)tp.textContent=T().tabP+' ('+fg.length+')';const tf=document.getElementById('tdFb');if(tf&&fv.length)tf.textContent=T().tabF+' ('+fv.length+')'}
-  const tx=await dayTexts(dkey(mo,d),day.getFullYear());const tb=document.getElementById('ontext');
-  /* voci 't' di oggi_extra: e[6]==='test' = testimonianza su Madre Rosa (Summarium della Positio), e[6]==='bio' = brano di una biografia; senza e[6] = testo scritto o detto da Madre Rosa. Due riquadri distinti. */
-  {const own=tx.filter(e=>e[6]!=='test'&&e[6]!=='bio'),oth=tx.filter(e=>e[6]==='test'||e[6]==='bio');
-    const TL={it:'Dai testi di Madre Rosa in questo giorno',pt:'Dos textos de Madre Rosa neste dia',es:'De los textos de Madre Rosa en este día',en:'From Mother Rosa’s texts on this day'}[LANG]||'';
-    const TT=oth.some(e=>e[6]==='test')?({it:'Testimonianze su Madre Rosa',pt:'Testemunhos sobre Madre Rosa',es:'Testimonios sobre Madre Rosa',en:'Testimonies about Mother Rosa'}[LANG]||''):({it:'Dalle biografie di Madre Rosa',pt:'Das biografias de Madre Rosa',es:'De las biografías de Madre Rosa',en:'From the biographies of Mother Rosa'}[LANG]||'');
-    const TS={it:'Dalle deposizioni dei testimoni nei processi di beatificazione (Positio, Summarium).',pt:'Dos depoimentos das testemunhas nos processos de beatificação (Positio, Summarium).',es:'De las declaraciones de los testigos en los procesos de beatificación (Positio, Summarium).',en:'From the witnesses’ depositions in the beatification processes (Positio, Summarium).'}[LANG]||'';
-    const WN={it:'Memorie',pt:'Memórias',es:'Memorias',en:'Memoirs'}[LANG];
-    const li=e=>`<li><button class="go" onclick="goRead('${e[3].w}',${e[3].i}${e[3].h?','+esc(JSON.stringify(e[3].h)):''})"><div style="font-size:16px">${e[0]||!e[6]?`<b style="color:var(--gold);font-family:var(--sans);font-size:13px">${e[0]||'—'}</b> · `:''}${e[3].w==='memorie'?esc(WN)+' — ':''}${esc(e[1])}</div><div class="muted">${esc(e[5]||'')}</div></button></li>`;
-    if(tb&&own.length)tb.innerHTML=`<h4 style="margin-top:20px">${esc(TL)}</h4><ul class="bm">${own.map(li).join('')}</ul>`;
-    const ts=document.getElementById('ontest');
-    if(ts&&oth.length)ts.innerHTML=`<div class="tdbox"><h4>${esc(TT)}</h4>${oth.some(e=>e[6]==='test')?`<p class="muted" style="font-size:12.5px;margin:2px 0 4px">${esc(TS)}</p>`:''}<ul class="bm">${oth.map(li).join('')}</ul></div>`}
-  const lb=document.getElementById('onlife');
-  if(lb)lb.innerHTML=list.length?levHtml(list,now.getFullYear())+`<p class="muted" style="font-size:12px;margin-top:8px">${esc(T().cronoSrc)}</p>`:`<div class="muted">${esc(T().noLife)}</div>`;
-  const usedLetterIdx=new Set(list.filter(it=>it[3]&&it[3].w==='lettere').map(it=>it[3].i));
-  const w=W('lettere');const box=()=>document.getElementById('onday');
-  if(!w||!w.langs.it){if(box())box().innerHTML=`<div class="muted">—</div>`;return}
-  try{const ix=await index(w,'it');if(my!==DAYOFF)return;const hits=[];
-    ix.toc.forEach((e,i)=>{if(e.x||usedLetterIdx.has(i))return;const f=lInfo(e);if(f.d===d&&f.mo===mo)hits.push([f,e,i])});
-    hits.sort((a,b)=>(a[0].y||'9999').localeCompare(b[0].y||'9999'));
-    if(!box())return;
-    let lx=null;if(LANG!=='it'&&w.langs[LANG]&&hits.length){try{lx=await index(w,LANG);if(my!==DAYOFF)return;if(lx.toc.length!==ix.toc.length)lx=null}catch(_){lx=null}}
-    const tr=(e,i,f)=>{const q=lx&&lx.toc[i];return q?[q.t.replace(/^\d+\.\s*/,''),lClean(q.s)]:[f.to,lClean(e.s)]};
-    box().innerHTML=hits.length?`<ul class="bm">${hits.map(([f,e,i])=>{const [tt,ss]=tr(e,i,f);return `<li><button class="go" onclick="goRead('lettere',${i})"><div style="font-size:16px"><b style="color:var(--gold);font-family:var(--sans);font-size:13px">${esc(f.y||'—')}</b> · ${esc(tt)}</div><div class="muted">${esc(ss)}</div></button></li>`}).join('')}</ul>`:`<div class="muted">${esc(T().noDay)}</div>`;
-  }catch(x){if(box())box().innerHTML=`<div class="muted">${esc(T().err)}</div>`}
+  const mo=day.getMonth()+1,d=day.getDate(),my=DAYOFF,k=dkey(mo,d),nY=day.getFullYear(),L=TDL[LANG]||TDL.it,lit=litInfo(day);
+  const head=`<div class="tdhead"><button class="tdar" onclick="openToday(${DAYOFF-1})" aria-label="${esc(L.prev)}">‹</button><div class="tdhc"><div class="tdwd">${esc(day.toLocaleDateString(LANG,{weekday:'long'}))}${DAYOFF===0?' · '+esc(L.todayW):''}</div><div class="tdd">${esc(dlabel(mo,d))}</div><div class="tdlit"><i class="tddot ${lit.c}"></i>${lit.f?`<b>${esc(lit.f)}</b> · `:''}${esc(L.seas[lit.s])}</div></div><button class="tdar" onclick="openToday(${DAYOFF+1})" aria-label="${esc(L.next)}">›</button></div>${DAYOFF!==0?`<div class="tdback"><button onclick="openToday(0)">↺ ${esc(L.back)}</button></div>`:''}`;
+  openSheet(head+'<div id="tdbody"><div style="text-align:center;padding:40px"><span class="spin"></span></div></div>');$('#sheet').classList.add('tdsheet');$('#sheet').scrollTop=0;
+  const [t,list,fl,tx]=await Promise.all([Promise.resolve(DAYOFF===0?(TODAY||(TODAY=dayThought())):dayThought(day)).catch(()=>null),dayList(k).catch(()=>[]),dayListFam(k).catch(()=>[]),dayTexts(k,nY).catch(()=>[])]);
+  if(my!==DAYOFF)return;const letters=await tdLetters(mo,d,list);if(my!==DAYOFF)return;
+  /* voci 't' di oggi_extra: e[6]==='test' = testimonianza su Madre Rosa (Summarium della Positio), 'bio' = brano di una biografia; senza e[6] = testo scritto o detto da Madre Rosa. Riquadri distinti. */
+  const own=tx.filter(e=>e[6]!=='test'&&e[6]!=='bio'),tst=tx.filter(e=>e[6]==='test'),bio=tx.filter(e=>e[6]==='bio'),fg=fl.filter(e=>e[7]==='p'),fv=fl.filter(e=>e[7]!=='p');
+  window._TDQ=t;const thought=t?`<div class="tdth"><div class="lb">${esc(L.thought)}</div><blockquote>«${esc(t.t)}»</blockquote><div class="sr">${esc(t.src)}</div><div class="ac">${t.i!=null?`<button class="tdlk" onclick="goRead('${t.w||'fili'}',${t.i}${t.h?','+esc(JSON.stringify(t.h)):''})">${esc(L.read)} ›</button>`:''}<button class="tdlk" onclick="_Q=window._TDQ;openShareQuote()">↗ ${esc(T().share)}</button></div></div>`:'';
+  const sLife=list.length?tdSec('life',L.life,list.length,tdEvents(list,nY,4)):'';
+  const sTexts=own.length?tdSec('texts',L.texts,own.length,tdTexts(own)):'';
+  const sLett=letters.length?tdSec('lett',L.lett,letters.length,tdLettersHtml(letters)):'';
+  const sTest=(tst.length?tdSec('test',L.test,tst.length,tdTexts(tst,true)):'')+(bio.length?tdSec('bio',L.bio,bio.length,tdTexts(bio)):'');
+  const sFig=fg.length?tdSec('fig',L.fig,fg.length,tdEvents(fg,nY,6)):'';
+  const sFam=fv.length?tdSec('fam',L.fam,fv.length,tdEvents(fv,nY,6)):'';
+  const nR=list.length+own.length+letters.length+tst.length+bio.length;
+  let h=`<div class="tdseg">${[['r',L.tR,nR],['p',L.tP,fg.length],['f',L.tF,fv.length]].map(([c,lb,n])=>`<button data-t="${c}" class="${TDTAB===c?'on':''}${n?'':' z'}" onclick="tdTab('${c}')">${esc(lb)}<span>${n}</span></button>`).join('')}</div>`;
+  h+=`<div id="tdR"${TDTAB==='r'?'':' style="display:none"'}>${thought}${nR?sLife+sTexts+sLett+sTest:tdEmpty(L.empty)}<div class="tdpray">${prayLink(1)}</div></div>`;
+  h+=`<div id="tdP"${TDTAB==='p'?'':' style="display:none"'}>${sFig||tdEmpty(L.emptyP)}</div><div id="tdF"${TDTAB==='f'?'':' style="display:none"'}>${sFam||tdEmpty(L.emptyF)}</div>`;
+  const b=document.getElementById('tdbody');if(b)b.innerHTML=h;
 }
 /* cronologia + voci di «Oggi» (fondazioni, causa, brani delle Memorie con data) per la Linea del tempo */
 async function cronoAll(){const [C,X,F]=await Promise.all([crono(),oggiExtra(),famData()]);const R={};Object.keys(C).forEach(k=>{R[k]=C[k].slice()});
@@ -949,7 +1046,7 @@ async function doSearch(q,works){
 }
 
 /* ------------------------------------------------------------------ fogli: impostazioni, note, segnalibri */
-function openSheet(h){$('#sheetc').innerHTML=h;$('#sheet').classList.add('on');$('#sbg').classList.add('on')}
+function openSheet(h){$('#sheet').classList.remove('tdsheet');$('#sheetc').innerHTML=h;$('#sheet').classList.add('on');$('#sbg').classList.add('on')}
 function closeSheet(){document.querySelectorAll('#sheetc video').forEach(v=>v.pause());$('#sheet').classList.remove('on');$('#sbg').classList.remove('on')}
 $('#sbg').onclick=closeSheet;
 const VG={it:'Guida video',pt:'Guia em vídeo',es:'Guía en vídeo',en:'Video guide'};
