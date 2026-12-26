@@ -1182,6 +1182,7 @@ async function mapView(){
   const P=D.places,isIt=p=>p.lat>35&&p.lon>6&&p.lon<19,out=P.filter(p=>!isIt(p));
   const col=v=>['#6d1a2a','#8b2a3c','#b08a3e','#7a6a5d','#3f6b5a','#35577a','#5c3f7a','#a0522d','#1f6f78'][v-1];
   $('#main').innerHTML=`<div class="whead"><h2>${esc(T().mapT)}</h2><div class="s">${esc(T().mapS)}</div></div>
+  <div class="chips" style="justify-content:center;margin:0 0 10px"><button class="chip fill" onclick="location.hash='#case'">${esc(CASE_T[LANG]||CASE_T.it)}</button></div>
   <div class="mapbox"><div id="lmap" role="application" aria-label="${esc(T().mapT)}"></div></div>
   <div class="maprow"><span id="mapyr"></span><input id="mapr" type="range" min="1" max="8" step="1" value="${_mapV}" aria-label="${esc(T().mapUp)}"></div>
   <div class="maplg">${[1,2,3,4,5,6,7,8].map(v=>`<span><i style="background:${col(v)}"></i>${MAP_VOL[v]}</span>`).join('')}</div>
@@ -1211,6 +1212,13 @@ async function mapView(){
   $('#mapIt').onclick=()=>m.fitBounds(IT,{padding:[6,6]});
   $('#mapWd').onclick=()=>m.fitBounds([[-20,-67],[47,43]],{padding:[6,6]});
   mapListInit(P);setTimeout(()=>m.invalidateSize(),60);window.scrollTo(0,0)}
+/* pagina «La storia delle case» (data/storia_case.json), aperta dalla Mappa delle case */
+const CASE_T={it:'La storia delle case',pt:'A história das casas',es:'La historia de las casas',en:'The story of the houses'};
+async function caseView(){
+  renderBar(CASE_T[LANG]||CASE_T.it,true);let D;
+  try{D=await getJSON('data/storia_case.json')}catch(e){$('#main').innerHTML=`<div class="notice">${esc(T().err)}</div>`;return}
+  const x=D[LANG]||D.it;
+  $('#main').innerHTML=`<style>.casev p{text-align:justify;line-height:1.6;margin:0 0 12px}.casev h3{color:var(--wine);margin:22px 0 8px}.casev table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:14.5px}.casev th,.casev td{border:1px solid var(--line);padding:7px 8px;text-align:left}.casev ol{font-size:13px;line-height:1.5;padding-left:22px;color:var(--muted)}.casev sup{font-size:11px;line-height:0}</style><div class="whead"><h2>${esc(x.t)}</h2><div class="s">${esc(x.s)}</div></div><div class="card casev">${x.h}<hr style="border:0;border-top:1px solid var(--line)"><ol>${x.n.map(k=>`<li>${k}</li>`).join('')}</ol></div><div class="chips" style="justify-content:center"><button class="chip" onclick="location.hash='#map'">${esc(T().mapT)}</button></div>`;window.scrollTo(0,0)}
 let _mlM='y';
 function mapListDraw(P){const q=($('#mlq').value||'').toLowerCase().trim(),R=[];
   P.forEach(p=>p.f.forEach(f=>{const lab=(f.tl&&f.tl[LANG])||f.t,y=String(f.d||'').slice(0,4);
@@ -1919,6 +1927,7 @@ function route(){
   if(p[0]==='r'){const hl=PENDING_HL;PENDING_HL=null;return reader(p[1],p[2],hl)}
   if(p[0]==='quiz')return quizView();
   if(p[0]==='map')return mapView();
+  if(p[0]==='case')return caseView();
   if(p[0]==='m')return mineView();
   if(p[0]==='s')return searchView(p[1]);
   if(p[0]==='t')return p[1]?themeView(+p[1]):themesView();
